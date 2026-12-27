@@ -1,0 +1,528 @@
+{
+  "title": "임진왜란 1592: 조선 방어전 (Joseon Fortress Defense)",
+  "default_battle_id": "01_busanjin",
+  "resources": {
+    "colonists": {
+      "name": "백성",
+      "unit": "명"
+    },
+    "workers": {
+      "name": "장정",
+      "unit": "명"
+    },
+    "food": {
+      "name": "군량",
+      "unit": "석"
+    },
+    "energy": {
+      "name": "보급력",
+      "unit": ""
+    },
+    "gold": {
+      "name": "군자금",
+      "unit": "냥"
+    },
+    "wood": {
+      "name": "목재",
+      "unit": ""
+    },
+    "stone": {
+      "name": "석재",
+      "unit": ""
+    },
+    "iron": {
+      "name": "철",
+      "unit": ""
+    },
+    "oil": {
+      "name": "화약",
+      "unit": ""
+    }
+  },
+  "tabs": {
+    "tab_colonists": "민가/군량",
+    "tab_resources": "채집/보급",
+    "tab_industry": "장인/군기",
+    "tab_military": "병영/축성",
+    "tab_tech_modal": "병서연구"
+  },
+  "buildings": {
+    "command_center": {
+      "name": "조선 궁궐 정전",
+      "desc": "조선 방어군의 총지휘 본영(근정전 양식). 백성과 장정을 통솔하고 기본 보급망과 군자금을 공급합니다. 함락 시 전투에서 패배합니다."
+    },
+    "tent": {
+      "name": "일반 움집",
+      "desc": "1단계 백성 거처. 수혈 터 위에 볏짚 이엉을 얹은 기본 민가로 장정과 군자금 세수를 제공하며, 함락 시 왜군 방화로 약탈병이 합류합니다."
+    },
+    "cottage": {
+      "name": "평민 초가집",
+      "desc": "2단계 백성 거처. 황토담과 두툼한 초가지붕을 갖춘 민가로 더 많은 장정과 군자금을 확보합니다."
+    },
+    "stone_house": {
+      "name": "한옥 기와집",
+      "desc": "3단계 양반·부호 기와집. 화강암 기단과 팔작 흑기와 지붕으로 내구도와 군자금 세수·장정 동원력이 크게 상승합니다."
+    },
+    "hunter_cottage": {
+      "name": "둔전 농막·어살",
+      "desc": "적송 숲과 해안·하천 인접지에서 군량미를 채집·어획합니다. 숲·물 타일이 인접할수록 군량 수확량이 증가합니다."
+    },
+    "sawmill": {
+      "name": "조선 제재소",
+      "desc": "인접한 한국 적송 숲에서 원목을 벌채하고 거두리톱으로 켜서 축성·화차 제작용 목재를 생산합니다."
+    },
+    "quarry": {
+      "name": "채석장·철장",
+      "desc": "거중기와 대장 시설로 화강암 석맥에서는 축성용 석재를, 철광맥에서는 갑주·총통 주조용 철을 채굴합니다."
+    },
+    "oil_platform": {
+      "name": "염초청(화약소)",
+      "desc": "유황·염초지 위에 설치하여 무쇠 대가마솥에서 염초를 정제, 총통·신기전·맹화유 운용에 필수인 화약을 생산합니다."
+    },
+    "tesla_tower": {
+      "name": "봉수대",
+      "desc": "화강암 연대 위 봉화와 오방기로 아군 지휘·보급 영역을 확장합니다. 파괴 시 반경 내 건물의 효율이 50%로 급감합니다."
+    },
+    "power_plant": {
+      "name": "군수 보급청",
+      "desc": "대형 물레방아 수차와 대취사장 아궁이를 가동해 대규모 보급력(+60)을 공급합니다. 매 정산마다 목재 5를 연료로 소모합니다."
+    },
+    "warehouse": {
+      "name": "사창·군량고",
+      "desc": "고상식 기와 군량·군기 창고로 군자금(+2000) 및 목재·석재·철·화약(+100) 비축 상한을 대폭 확장합니다."
+    },
+    "wood_workshop": {
+      "name": "선공감·장인방",
+      "desc": "1단계 군사·토목 기술 연구소. 초가 개량, 사창 비축, 읍성 석성 축성술, 장창·두정갑 교범, 신기전 화차 포루를 연구합니다."
+    },
+    "foundry": {
+      "name": "군기시(화포국)",
+      "desc": "2단계 화약·중화기 연구소. 발풀무 용광로에서 청동 총통을 주조하며 승자총통, 염초 정제, 맹화유 화통, 중갑 화차병을 해금합니다."
+    },
+    "soldiers_center": {
+      "name": "훈련도감 병영",
+      "desc": "조선 방어군 정예 병력(각궁수, 관군 장창·방패병, 승자총통 사수, 신기전·화통군)을 훈련·배치하는 군영입니다."
+    },
+    "wall_wood": {
+      "name": "야전 목책·녹각목",
+      "desc": "통나무 말뚝과 사선 녹각목 가시로 왜군의 돌격을 저지하는 1차 방벽입니다. 아군 화살과 총통 사격은 너머로 통과합니다."
+    },
+    "wall_stone": {
+      "name": "읍성 화강암 석성",
+      "desc": "여장과 총안을 갖춘 견고한 조선 화강암 성벽. 성벽 뒤 아군은 왜군 조총(텟포) 사격 피해를 75% 경감받습니다."
+    },
+    "ballista_tower": {
+      "name": "신기전 화차 포루",
+      "desc": "화강암 포루 위 360도 회전 신기전 화차를 거치한 원거리 화력탑. 고지대(+2.5m) 배치 시 사거리와 시야가 +2.0 증가합니다."
+    },
+    "flame_tower": {
+      "name": "맹화유 화통 포루",
+      "desc": "전방 60도 원뿔 범위에 맹화유 화염을 분사하여 밀집 돌격하는 왜군 무리를 광역 소각하는 근접 방어 포루입니다."
+    },
+    "raise_dondae": {
+      "name": "석축 지대 높이기 (돈대)",
+      "desc": "평지(0.0m)에 화강암 축대를 쌓아 +2.5m 고지대(돈대)로 실시간 융기시킵니다. 좌클릭(2×2) 또는 드래그로 자유롭게 성곽 지대를 넓힐 수 있으며, 위에서는 사거리 +2.0·왜군 조총 피해 75% 경감을 받습니다."
+    },
+    "build_ramp": {
+      "name": "박석 경사로 설치",
+      "desc": "고지대(+2.5m) 절벽과 평지(0.0m)를 잇는 2×2 화강암 박석 계단 경사로를 설치해 아군 병력이 돈대 위로 오르내리게 합니다. 인접 절벽을 자동 감지하며 [G] 키로 방향을 회전합니다."
+    }
+  },
+  "units": {
+    "ranger": {
+      "name": "조선 각궁수",
+      "desc": "복합 만곡궁(각궁)으로 무장한 조선 원거리 궁수. 발사 소음이 매우 적어 주변 왜군을 자극하지 않고 정밀 사격하며 고지대에서 사거리가 증가합니다."
+    },
+    "soldier": {
+      "name": "관군 장창·방패병",
+      "desc": "두정갑과 원형 등패, 긴 장창으로 길목을 틀어막는 조선 근접 주력 보병. 전면 등패로 왜군 조총 사격 피해를 35% 방호하며 근접 장창 찌르기로 적을 저지합니다."
+    },
+    "sniper": {
+      "name": "승자총통 사수",
+      "desc": "청동 승자총통과 철환으로 중갑 사무라이까지 단숨에 관통하는 장거리 화약 사수. 발포 굉음이 커 주변 왜군을 유인합니다."
+    },
+    "pyro_mech": {
+      "name": "신기전·중갑 화통군",
+      "desc": "중장갑 두정갑과 휴대용 다연장 화통·신기전 발사기로 전방 50도 부채꼴 범위의 왜군 군집을 불태우는 최정예 중화기병입니다."
+    },
+    "walker": {
+      "name": "왜군 야리 아시가루",
+      "desc": "진가사 투구와 긴 대나무 창(나가야리)으로 무장하고 대규모로 진격해 오는 왜군 기본 장창 졸병입니다."
+    },
+    "runner": {
+      "name": "왜군 가타나 돌격병",
+      "desc": "등에 사시모노 깃발을 꽂고 일본도를 뽑아 든 채 고속 질주해 방어선과 민가를 방화·강습하는 왜군 선봉 돌격병입니다."
+    },
+    "spitter": {
+      "name": "왜군 텟포 조총병",
+      "desc": "화승총(다네가시마 조총)으로 원거리 사격을 가하는 왜군 조총병. 단, 고지대(+2.5m)나 화강암 석성(여장) 뒤 조선군 사격 시 명중·위력이 25%로 급감합니다."
+    },
+    "chubby": {
+      "name": "오오요로이 중갑 사무라이",
+      "desc": "뿔 가부토와 중후한 오오요로이 대갑으로 무장하고 가나보·대태도로 성벽과 방어선을 분쇄하는 왜군 중장갑 무장입니다."
+    }
+  },
+  "tech_tree": {
+    "tech_cottage": {
+      "name": "평민 초가 개량",
+      "desc": "움집을 황토담과 두툼한 볏짚 이엉의 평민 초가집으로 개량합니다."
+    },
+    "tech_ballista": {
+      "name": "신기전 화차 포루",
+      "desc": "다연장 화약 로켓 화살을 발사하는 신기전 화차 포루 축조술을 확립합니다."
+    },
+    "tech_logistics": {
+      "name": "사창 군량 비축법",
+      "desc": "고상식 사창·군량고를 건립하여 군자금과 5대 전략 물자 저장 상한을 늘립니다."
+    },
+    "tech_assault_rifle": {
+      "name": "두정갑·장창 제식화",
+      "desc": "훈련도감에서 등패와 장창으로 무장한 관군 장창·방패병을 양성합니다."
+    },
+    "tech_stone_wall": {
+      "name": "읍성 화강암 축성술",
+      "desc": "여장과 총안을 갖춘 조선 화강암 석성을 축조해 왜군 조총 사격을 방호합니다."
+    },
+    "tech_foundry": {
+      "name": "군기시 화포 주조술",
+      "desc": "전통 발풀무 용광로를 갖춘 군기시(화포국)를 건립하여 화약 병기 기술을 엽니다."
+    },
+    "tech_sniper": {
+      "name": "승자총통 제식 보급",
+      "desc": "장거리 중갑 관통 화력을 지닌 조선 승자총통 사수를 훈련합니다."
+    },
+    "tech_oil_platform": {
+      "name": "염초 화약 정제술",
+      "desc": "염초청을 설치해 유황·염초지에서 고순도 흑색화약과 맹화유를 정제합니다."
+    },
+    "tech_flame_tower": {
+      "name": "맹화유 화통 방어망",
+      "desc": "청동 쌍화통에서 맹화유 불길을 뿜어내는 맹화유 화통 포루를 건설합니다."
+    },
+    "tech_pyro_mech": {
+      "name": "중장갑 신기전·화통대",
+      "desc": "최정예 중장갑 신기전·화통군을 실전 배치합니다."
+    },
+    "tech_stone_house": {
+      "name": "한옥 기와 축조술",
+      "desc": "초가집을 장대석 기단과 팔작 흑기와 지붕의 한옥 기와집으로 증축합니다."
+    }
+  },
+  "battles": [
+    {
+      "battle_id": "01_busanjin",
+      "name": "부산진성 전투",
+      "date": "1592.04.13",
+      "mode": "siege_defense",
+      "location": {
+        "name": "부산 동구 좌천동 (부산진성)",
+        "lat": 35.1342,
+        "lon": 129.0545,
+        "radius_km": 2.5
+      },
+      "grid_size": 64,
+      "map_file": "godot/data/maps/01_busanjin_map.json",
+      "summary": "고니시 유키나가 1번대 상륙에 맞서 첨사 정발과 군민이 끝까지 항전한 개전 첫 성곽 방어전"
+    },
+    {
+      "battle_id": "02_dadaejin",
+      "name": "다대진 전투",
+      "date": "1592.04.14",
+      "mode": "siege_defense",
+      "location": {
+        "name": "부산 사하구 다대동 (다대진)",
+        "lat": 35.0485,
+        "lon": 128.9665,
+        "radius_km": 2.5
+      },
+      "grid_size": 64,
+      "map_file": "godot/data/maps/02_dadaejin_map.json",
+      "summary": "첨사 윤흥신이 다대포 해안 요충지에서 압도적 왜군 상륙군을 맞아 결사 방어한 전투"
+    },
+    {
+      "battle_id": "03_dongnae",
+      "name": "동래성 전투",
+      "date": "1592.04.15",
+      "mode": "siege_defense",
+      "location": {
+        "name": "부산 동래구 (동래읍성)",
+        "lat": 35.2116,
+        "lon": 129.0865,
+        "radius_km": 3.0
+      },
+      "grid_size": 64,
+      "map_file": "godot/data/maps/03_dongnae_map.json",
+      "summary": "부사 송상현이 '전사이 가도난(싸워 죽기는 쉬우나 길을 빌려주기는 어렵다)'의 결의로 맞선 읍성 방어전"
+    },
+    {
+      "battle_id": "04_sangju",
+      "name": "상주 전투",
+      "date": "1592.04.24",
+      "mode": "field_delay",
+      "location": {
+        "name": "경북 상주시 북천 일대",
+        "lat": 36.415,
+        "lon": 128.159,
+        "radius_km": 4.0
+      },
+      "grid_size": 64,
+      "map_file": "godot/data/maps/04_sangju_map.json",
+      "summary": "순변사 이일이 북상하는 왜군 1번대를 상주 구릉지에서 저지하려 한 내륙 지연전"
+    },
+    {
+      "battle_id": "05_tangeumdae",
+      "name": "탄금대 전투",
+      "date": "1592.04.28",
+      "mode": "field_delay",
+      "location": {
+        "name": "충북 충주시 탄금대 (남한강·달천 합류부)",
+        "lat": 36.9885,
+        "lon": 127.893,
+        "radius_km": 3.5
+      },
+      "grid_size": 64,
+      "map_file": "godot/data/maps/05_tangeumdae_map.json",
+      "summary": "도순변사 신립이 충주 남한강·달천 합수부 탄금대에서 배수진을 치고 격돌한 기병·보병 결전"
+    },
+    {
+      "battle_id": "06_hanyang",
+      "name": "한양 방어 및 후퇴전",
+      "date": "1592.05.03",
+      "mode": "field_delay",
+      "location": {
+        "name": "서울 한강 도하 지점 및 남산 일대",
+        "lat": 37.53,
+        "lon": 126.985,
+        "radius_km": 5.0
+      },
+      "grid_size": 64,
+      "map_file": "godot/data/maps/06_hanyang_map.json",
+      "summary": "도성 성곽과 한강 방어선을 중심으로 왜군 1·2번대의 수도 진입을 저지하는 도성 방어전"
+    },
+    {
+      "battle_id": "07_okpo",
+      "name": "옥포 해전",
+      "date": "1592.05.07",
+      "mode": "naval_battle",
+      "location": {
+        "name": "경남 거제시 옥포만",
+        "lat": 34.892,
+        "lon": 128.705,
+        "radius_km": 4.0
+      },
+      "grid_size": 64,
+      "map_file": "godot/data/maps/07_okpo_map.json",
+      "summary": "전라좌수사 이순신 함대가 거제도 옥포만에서 적선 26척을 격파한 임진왜란 최초의 승전"
+    },
+    {
+      "battle_id": "08_imjingang",
+      "name": "임진강 전투",
+      "date": "1592.05.17",
+      "mode": "field_delay",
+      "location": {
+        "name": "경기 파주시 임진나루 일대",
+        "lat": 37.889,
+        "lon": 126.74,
+        "radius_km": 4.0
+      },
+      "grid_size": 64,
+      "map_file": "godot/data/maps/08_imjingang_map.json",
+      "summary": "임진강 도하를 시도하는 왜군을 강안 고지대와 방책으로 저지하는 북방 하천 방어전"
+    },
+    {
+      "battle_id": "09_sacheon",
+      "name": "사천 해전",
+      "date": "1592.05.29",
+      "mode": "naval_battle",
+      "location": {
+        "name": "경남 사천시 선진포 앞바다",
+        "lat": 35.025,
+        "lon": 128.055,
+        "radius_km": 4.0
+      },
+      "grid_size": 64,
+      "map_file": "godot/data/maps/09_sacheon_map.json",
+      "summary": "거북선이 역사상 최초로 실전 투입되어 사천 해안 포구의 왜군 거점을 타격한 전투"
+    },
+    {
+      "battle_id": "10_dangpo_danghangpo",
+      "name": "당포·당항포·율포 해전",
+      "date": "1592.06.02",
+      "mode": "naval_battle",
+      "location": {
+        "name": "경남 통영 당포 ~ 고성 당항포 해역",
+        "lat": 35.055,
+        "lon": 128.41,
+        "radius_km": 6.0
+      },
+      "grid_size": 64,
+      "map_file": "godot/data/maps/10_dangpo_danghangpo_map.json",
+      "summary": "전라좌·우수영 연합 수군이 당포와 당항포 만에서 왜군 주력 선단을 연파한 해안 포위전"
+    },
+    {
+      "battle_id": "11_pyongyang_fall",
+      "name": "평양성 방어전",
+      "date": "1592.06.14",
+      "mode": "siege_defense",
+      "location": {
+        "name": "평양 대동강 및 평양성 일대",
+        "lat": 39.0194,
+        "lon": 125.754,
+        "radius_km": 4.5
+      },
+      "grid_size": 64,
+      "map_file": "godot/data/maps/11_pyongyang_fall_map.json",
+      "summary": "대동강 여울과 평양성 성벽을 의지해 왜군 북상을 저지하는 서북 요충 방어전"
+    },
+    {
+      "battle_id": "12_jeongamjin",
+      "name": "의령·정암진 전투",
+      "date": "1592.06.01",
+      "mode": "field_delay",
+      "location": {
+        "name": "경남 의령군 정암진 (남강)",
+        "lat": 35.291,
+        "lon": 128.299,
+        "radius_km": 3.5
+      },
+      "grid_size": 64,
+      "map_file": "godot/data/maps/12_jeongamjin_map.json",
+      "summary": "홍의장군 곽재우 의병대가 남강 정암진 늪지대와 매복 전술로 호남 진출을 원천 봉쇄한 전투"
+    },
+    {
+      "battle_id": "13_hansando",
+      "name": "한산도 대첩",
+      "date": "1592.07.08",
+      "mode": "naval_battle",
+      "location": {
+        "name": "경남 통영 견내량 ~ 한산도 앞바다",
+        "lat": 34.815,
+        "lon": 128.465,
+        "radius_km": 5.5
+      },
+      "grid_size": 64,
+      "map_file": "godot/data/maps/13_hansando_map.json",
+      "summary": "견내량 협수로에서 한산도 앞바다로 유인해 학익진 화포 집중 사격으로 섬멸한 최대 전환점"
+    },
+    {
+      "battle_id": "14_ungchi_ichi",
+      "name": "웅치·이치 전투",
+      "date": "1592.07.08",
+      "mode": "field_delay",
+      "location": {
+        "name": "전북 완주군 웅치 ~ 충남 금산군 이치 고개",
+        "lat": 35.875,
+        "lon": 127.32,
+        "radius_km": 4.0
+      },
+      "grid_size": 64,
+      "map_file": "godot/data/maps/14_ungchi_ichi_map.json",
+      "summary": "권율·황진이 험준한 웅치·이치 산악 고개에서 고바야카와 대군을 격퇴해 호남 곡창을 사수한 전투"
+    },
+    {
+      "battle_id": "15_cheongju",
+      "name": "청주성 탈환 전투",
+      "date": "1592.08.01",
+      "mode": "siege_assault",
+      "location": {
+        "name": "충북 청주시 상당구 (청주읍성)",
+        "lat": 36.635,
+        "lon": 127.489,
+        "radius_km": 3.0
+      },
+      "grid_size": 64,
+      "map_file": "godot/data/maps/15_cheongju_map.json",
+      "summary": "의병장 조헌과 승병장 영규가 연합하여 왜군이 점거한 청주성을 탈환한 최초의 성곽 수복전"
+    },
+    {
+      "battle_id": "16_geumsan_1st",
+      "name": "제1차 금산 전투",
+      "date": "1592.08.18",
+      "mode": "field_delay",
+      "location": {
+        "name": "충남 금산군 연곤평",
+        "lat": 36.115,
+        "lon": 127.495,
+        "radius_km": 3.0
+      },
+      "grid_size": 64,
+      "map_file": "godot/data/maps/16_geumsan_1st_map.json",
+      "summary": "조헌의 칠백의사와 영규 승병대가 금산 벌판에서 왜군 대군의 호남 재침을 온몸으로 꺾은 혈전"
+    },
+    {
+      "battle_id": "17_busanpo",
+      "name": "부산포 해전",
+      "date": "1592.09.01",
+      "mode": "naval_battle",
+      "location": {
+        "name": "부산항 앞바다 (부산포)",
+        "lat": 35.105,
+        "lon": 129.055,
+        "radius_km": 5.0
+      },
+      "grid_size": 64,
+      "map_file": "godot/data/maps/17_busanpo_map.json",
+      "summary": "조선 연합 함대가 왜군 최대 본거지 부산포까지 진격해 적선 100여 척을 격파한 대공세"
+    },
+    {
+      "battle_id": "18_gyeongju_2nd",
+      "name": "제2차 경주성 탈환 전투",
+      "date": "1592.09.08",
+      "mode": "siege_assault",
+      "location": {
+        "name": "경북 경주시 (경주읍성)",
+        "lat": 35.844,
+        "lon": 129.214,
+        "radius_km": 3.5
+      },
+      "grid_size": 64,
+      "map_file": "godot/data/maps/18_gyeongju_2nd_map.json",
+      "summary": "경상좌병사 박진이 비격진천뢰를 실전 투입하여 경주성 왜군을 공포에 몰아넣고 수복한 전투"
+    },
+    {
+      "battle_id": "19_yeonan",
+      "name": "연안성 전투",
+      "date": "1592.08.28",
+      "mode": "siege_defense",
+      "location": {
+        "name": "황해도 연안군 (연안읍성)",
+        "lat": 37.909,
+        "lon": 126.162,
+        "radius_km": 3.5
+      },
+      "grid_size": 64,
+      "map_file": "godot/data/maps/19_yeonan_map.json",
+      "summary": "초토사 이정암과 군민이 구로다 나가마사 3천 정예군을 끓는 물과 화공으로 격퇴한 수성전"
+    },
+    {
+      "battle_id": "20_jinju_1st",
+      "name": "제1차 진주성 전투 (진주대첩)",
+      "date": "1592.10.05",
+      "mode": "siege_defense",
+      "location": {
+        "name": "경남 진주시 (진주성 · 남강)",
+        "lat": 35.1905,
+        "lon": 128.0815,
+        "radius_km": 3.5
+      },
+      "grid_size": 64,
+      "map_file": "godot/data/maps/20_jinju_1st_map.json",
+      "summary": "목사 김시민이 3,800 군민과 승자총통·진천뢰·화약 무기로 2만 왜군을 6일간 격파한 진주대첩"
+    },
+    {
+      "battle_id": "21_bukgwan",
+      "name": "북관대첩 (길주성·장평·쌍포)",
+      "date": "1592.10.20",
+      "mode": "siege_assault",
+      "location": {
+        "name": "함경북도 길주군 일대",
+        "lat": 40.964,
+        "lon": 129.327,
+        "radius_km": 5.0
+      },
+      "grid_size": 64,
+      "map_file": "godot/data/maps/21_bukgwan_map.json",
+      "summary": "북평사 정문부 의병군이 길주·쌍포에서 가토 기요마사 부대를 연파하고 함경도를 수복한 북관대첩"
+    }
+  ]
+}

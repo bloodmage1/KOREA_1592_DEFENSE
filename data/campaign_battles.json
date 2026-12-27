@@ -1,0 +1,452 @@
+{
+  "campaign": "임진왜란 1592: 패배에서 대승으로",
+  "version": "0.1.0",
+  "chapters": [
+    {
+      "id": 1,
+      "name": "개전 및 초기 방어선 붕괴",
+      "period": "1592년 4월 ~ 5월",
+      "theme": "압도적 조총 화력 앞의 결사 지연전 — 패배 속에서 전술 포인트를 축적하라"
+    },
+    {
+      "id": 2,
+      "name": "수군의 첫 반격과 제해권 장악 시작",
+      "period": "1592년 5월 ~ 6월",
+      "theme": "육지의 후퇴 속 바다에서 울려 퍼진 첫 승전보와 거북선의 등장"
+    },
+    {
+      "id": 3,
+      "name": "의병 봉기와 전환점",
+      "period": "1592년 6월 ~ 8월",
+      "theme": "지형을 활용한 의병의 활약과 한산도 대첩"
+    },
+    {
+      "id": 4,
+      "name": "반격과 성곽 방어전",
+      "period": "1592년 9월 ~ 12월",
+      "theme": "비격진천뢰와 성곽 방어, 육군 최초 대승과 북관 수복"
+    }
+  ],
+  "battles": [
+    {
+      "id": "01_busanjin",
+      "chapter": 1,
+      "order": 1,
+      "name": "부산진성 전투",
+      "date": "1592-04-13",
+      "mode": "siege_defense",
+      "outcome_type": "defeat_with_progress",
+      "commander_joseon": "정발 (부산첨사)",
+      "commander_japan": "고니시 유키나가 (1번대)",
+      "location": {
+        "name": "부산 동구 좌천동 (부산진성)",
+        "lat": 35.1342,
+        "lon": 129.0545,
+        "radius_km": 2.5
+      },
+      "terrain_features": ["coastline", "fortress_wall", "shallow_landing"],
+      "unlocks": ["militia_levy", "wall_repair"],
+      "summary": "일본군 1번대 상륙. 성문을 걸어 잠그고 최대한 오래 버텨 전술 포인트를 확보하라."
+    },
+    {
+      "id": "02_dadaejin",
+      "chapter": 1,
+      "order": 2,
+      "name": "다대진 전투",
+      "date": "1592-04-14",
+      "mode": "siege_defense",
+      "outcome_type": "defeat_with_progress",
+      "commander_joseon": "윤흥신 (다대첨사)",
+      "commander_japan": "고니시 유키나가 (1번대)",
+      "location": {
+        "name": "부산 사하구 다대동 (다대진)",
+        "lat": 35.0485,
+        "lon": 128.9665,
+        "radius_km": 2.5
+      },
+      "terrain_features": ["peninsula", "fortress_wall", "coastline"],
+      "unlocks": ["bow_range_1"],
+      "summary": "중과부적의 해안 진지 방어. 좁은 반도 진입로를 활용해 적의 진격을 지연하라."
+    },
+    {
+      "id": "03_dongnae",
+      "chapter": 1,
+      "order": 3,
+      "name": "동래성 전투",
+      "date": "1592-04-15",
+      "mode": "siege_defense",
+      "outcome_type": "defeat_with_progress",
+      "commander_joseon": "송상현 (동래부사)",
+      "commander_japan": "고니시 유키나가 (1번대)",
+      "location": {
+        "name": "부산 동래구 (동래읍성)",
+        "lat": 35.2116,
+        "lon": 129.0865,
+        "radius_km": 3.0
+      },
+      "terrain_features": ["hill_fortress", "mountain_ridge"],
+      "unlocks": ["morale_aura_1", "roof_tile_defense"],
+      "summary": "戰死易 假道難. 동래읍성의 고지대를 활용해 관군과 백성이 끝까지 항전한다."
+    },
+    {
+      "id": "04_sangju",
+      "chapter": 1,
+      "order": 4,
+      "name": "상주 전투",
+      "date": "1592-04-24",
+      "mode": "field_delay",
+      "outcome_type": "defeat_with_progress",
+      "commander_joseon": "이일 (순변사)",
+      "commander_japan": "고니시 유키나가 (1번대)",
+      "location": {
+        "name": "경북 상주시 북천 일대",
+        "lat": 36.4150,
+        "lon": 128.1590,
+        "radius_km": 4.0
+      },
+      "terrain_features": ["river_plain", "open_field"],
+      "unlocks": ["scouting_vision_1"],
+      "summary": "북천 앞 평야의 야전 방어. 기습하는 조총 부대를 상대로 본대의 퇴로를 열어라."
+    },
+    {
+      "id": "05_tangeumdae",
+      "chapter": 1,
+      "order": 5,
+      "name": "탄금대 전투",
+      "date": "1592-04-28",
+      "mode": "field_delay",
+      "outcome_type": "defeat_with_progress",
+      "commander_joseon": "신립 (도순변사)",
+      "commander_japan": "고니시 유키나가 (1번대)",
+      "location": {
+        "name": "충북 충주시 탄금대 (남한강·달천 합류부)",
+        "lat": 36.9885,
+        "lon": 127.8930,
+        "radius_km": 3.5
+      },
+      "terrain_features": ["river_confluence", "swamp_wetland", "hill_cliff"],
+      "unlocks": ["cavalry_tactics", "terrain_awareness"],
+      "summary": "강을 등진 배수진과 습지. 불리한 지형 속에서 최대한 많은 적을 저지하라."
+    },
+    {
+      "id": "06_hanyang",
+      "chapter": 1,
+      "order": 6,
+      "name": "한양 방어 및 후퇴전",
+      "date": "1592-05-03",
+      "mode": "field_delay",
+      "outcome_type": "defeat_with_progress",
+      "commander_joseon": "김명원 (도원수)",
+      "commander_japan": "고니시 유키나가 · 가토 기요마사",
+      "location": {
+        "name": "서울 한강 도하 지점 및 남산 일대",
+        "lat": 37.5300,
+        "lon": 126.9850,
+        "radius_km": 5.0
+      },
+      "terrain_features": ["wide_river", "city_walls", "mountain_backdrop"],
+      "unlocks": ["royal_evacuation_bonus", "naval_command_unlock"],
+      "summary": "양면에서 진격하는 일본군 1·2번대. 한강 도하를 지연시키며 북상 퇴로를 확보하라."
+    },
+    {
+      "id": "07_okpo",
+      "chapter": 2,
+      "order": 7,
+      "name": "옥포 해전",
+      "date": "1592-05-07",
+      "mode": "naval_battle",
+      "outcome_type": "victory_required",
+      "commander_joseon": "이순신 (전라좌수사)",
+      "commander_japan": "도도 다카토라",
+      "location": {
+        "name": "경남 거제시 옥포만",
+        "lat": 34.8920,
+        "lon": 128.7050,
+        "radius_km": 4.0
+      },
+      "terrain_features": ["bay", "deep_sea", "coastal_islands"],
+      "unlocks": ["panokseon_cannon_1"],
+      "summary": "이순신 첫 출정! 옥포만에 정박한 일본 함대 26척을 판옥선 함포로 격파하라."
+    },
+    {
+      "id": "08_imjingang",
+      "chapter": 2,
+      "order": 8,
+      "name": "임진강 전투",
+      "date": "1592-05-17",
+      "mode": "field_delay",
+      "outcome_type": "defeat_with_progress",
+      "commander_joseon": "김명원 · 신각",
+      "commander_japan": "가토 기요마사 · 고니시 유키나가",
+      "location": {
+        "name": "경기 파주시 임진나루 일대",
+        "lat": 37.8890,
+        "lon": 126.7400,
+        "radius_km": 4.0
+      },
+      "terrain_features": ["river_crossing", "north_bank_cliff"],
+      "unlocks": ["ambush_tactics_haeyuryeong"],
+      "summary": "임진강 북안 방어전. 적의 거짓 후퇴 유인에 맞서 방어선을 유지하고 후속 부대를 보존하라."
+    },
+    {
+      "id": "09_sacheon",
+      "chapter": 2,
+      "order": 9,
+      "name": "사천 해전",
+      "date": "1592-05-29",
+      "mode": "naval_battle",
+      "outcome_type": "victory_required",
+      "commander_joseon": "이순신 (전라좌수사)",
+      "commander_japan": "일본 수군 사천 주둔군",
+      "location": {
+        "name": "경남 사천시 선진포 앞바다",
+        "lat": 35.0250,
+        "lon": 128.0550,
+        "radius_km": 4.0
+      },
+      "terrain_features": ["narrow_bay", "high_coastal_fort", "deep_sea"],
+      "unlocks": ["geobukseon_unit"],
+      "summary": "거북선 역사상 최초 실전 투입! 적선 13척을 유인하여 돌격·화포로 격파하라."
+    },
+    {
+      "id": "10_dangpo_danghangpo",
+      "chapter": 2,
+      "order": 10,
+      "name": "당포·당항포·율포 해전",
+      "date": "1592-06-02",
+      "mode": "naval_battle",
+      "outcome_type": "victory_required",
+      "commander_joseon": "이순신 · 이억기",
+      "commander_japan": "가메이 고레노리 · 구루시마 미치유키",
+      "location": {
+        "name": "경남 통영 당포 ~ 고성 당항포 해역",
+        "lat": 35.0550,
+        "lon": 128.4100,
+        "radius_km": 6.0
+      },
+      "terrain_features": ["inland_sea", "narrow_strait", "islands"],
+      "unlocks": ["allied_fleet_reinforcement"],
+      "summary": "전라좌·우수영 연합 함대! 남해안 일본 함대를 연달아 격파해 제해권을 확보하라."
+    },
+    {
+      "id": "11_pyongyang_fall",
+      "chapter": 2,
+      "order": 11,
+      "name": "평양성 방어전",
+      "date": "1592-06-14",
+      "mode": "siege_defense",
+      "outcome_type": "defeat_with_progress",
+      "commander_joseon": "윤두수 · 김명원",
+      "commander_japan": "고니시 유키나가 (1번대)",
+      "location": {
+        "name": "평양 대동강 및 평양성 일대",
+        "lat": 39.0194,
+        "lon": 125.7540,
+        "radius_km": 4.5
+      },
+      "terrain_features": ["wide_river", "fortress_city", "ford_crossings"],
+      "unlocks": ["righteous_army_network"],
+      "summary": "대동강 도하를 막아내며 최대한 시간을 벌어 의주 파천과 전국 의병 봉기의 불씨를 지켜라."
+    },
+    {
+      "id": "12_jeongamjin",
+      "chapter": 3,
+      "order": 12,
+      "name": "의령·정암진 전투",
+      "date": "1592-06-15",
+      "mode": "field_delay",
+      "outcome_type": "victory_required",
+      "commander_joseon": "곽재우 (홍의장군)",
+      "commander_japan": "안코쿠지 에케이",
+      "location": {
+        "name": "경남 의령군 정암진 (남강)",
+        "lat": 35.2910,
+        "lon": 128.2990,
+        "radius_km": 3.5
+      },
+      "terrain_features": ["river_marsh", "swamp_trap", "ambush_hills"],
+      "unlocks": ["righteous_army_unit", "swamp_ambush_mastery"],
+      "summary": "남강과 정암진 늪지대를 이용한 의병 매복전! 호남으로 향하는 일본군을 저지하라."
+    },
+    {
+      "id": "13_hansando",
+      "chapter": 3,
+      "order": 13,
+      "name": "한산도 대첩",
+      "date": "1592-07-08",
+      "mode": "naval_battle",
+      "outcome_type": "victory_required",
+      "commander_joseon": "이순신 · 원균 · 이억기",
+      "commander_japan": "와키자카 야스하루",
+      "location": {
+        "name": "경남 통영 견내량 ~ 한산도 앞바다",
+        "lat": 34.8150,
+        "lon": 128.4650,
+        "radius_km": 5.5
+      },
+      "terrain_features": ["narrow_strait_gyeonnaeryang", "open_sea_basin", "islands"],
+      "unlocks": ["crane_wing_formation"],
+      "summary": "임진왜란 최대의 전환점! 견내량의 적 함대를 한산도 앞바다로 유인해 학익진으로 섬멸하라."
+    },
+    {
+      "id": "14_ungchi_ichi",
+      "chapter": 3,
+      "order": 14,
+      "name": "웅치·이치 전투",
+      "date": "1592-07-08",
+      "mode": "field_delay",
+      "outcome_type": "victory_required",
+      "commander_joseon": "권율 · 황진 · 정담",
+      "commander_japan": "고바야카와 다카카게",
+      "location": {
+        "name": "전북 완주군 웅치 ~ 충남 금산군 이치 고개",
+        "lat": 35.8750,
+        "lon": 127.3200,
+        "radius_km": 4.0
+      },
+      "terrain_features": ["steep_mountain_pass", "narrow_chokepoint", "high_ground"],
+      "unlocks": ["mountain_defense_bonus", "hwacha_prototype"],
+      "summary": "호남 곡창지대로 넘어가는 험준한 산악 고개! 고지대 화력으로 적의 돌파를 막아내라."
+    },
+    {
+      "id": "15_cheongju",
+      "chapter": 3,
+      "order": 15,
+      "name": "청주성 탈환 전투",
+      "date": "1592-08-01",
+      "mode": "siege_assault",
+      "outcome_type": "victory_required",
+      "commander_joseon": "조헌 · 영규 (의병·승병 연합)",
+      "commander_japan": "하치스카 이에마사 부대",
+      "location": {
+        "name": "충북 청주시 상당구 (청주읍성)",
+        "lat": 36.6350,
+        "lon": 127.4890,
+        "radius_km": 3.0
+      },
+      "terrain_features": ["flat_fortress", "river_west"],
+      "unlocks": ["monk_soldier_unit"],
+      "summary": "의병과 승병의 첫 연합 공성! 적에게 빼앗긴 청주성을 탈환하라."
+    },
+    {
+      "id": "16_geumsan_1st",
+      "chapter": 3,
+      "order": 16,
+      "name": "제1차 금산 전투",
+      "date": "1592-08-18",
+      "mode": "field_delay",
+      "outcome_type": "defeat_with_progress",
+      "commander_joseon": "조헌 · 영규 (700의사)",
+      "commander_japan": "고바야카와 다카카게",
+      "location": {
+        "name": "충남 금산군 연곤평",
+        "lat": 36.1150,
+        "lon": 127.4950,
+        "radius_km": 3.0
+      },
+      "terrain_features": ["valley_plain", "surrounding_hills"],
+      "unlocks": ["unbreakable_spirit_buff"],
+      "summary": "700의사와 승병의 장렬한 항전. 마지막 한 명까지 싸워 호남 침공군의 기세를 꺾어라."
+    },
+    {
+      "id": "17_busanpo",
+      "chapter": 4,
+      "order": 17,
+      "name": "부산포 해전",
+      "date": "1592-09-01",
+      "mode": "naval_battle",
+      "outcome_type": "victory_required",
+      "commander_joseon": "이순신 (삼도 연합수군)",
+      "commander_japan": "일본 수군 부산포 본진",
+      "location": {
+        "name": "부산항 앞바다 (부산포)",
+        "lat": 35.1050,
+        "lon": 129.0550,
+        "radius_km": 5.0
+      },
+      "terrain_features": ["fortified_harbor", "coastal_batteries", "deep_sea"],
+      "unlocks": ["heavy_naval_artillery"],
+      "summary": "적의 본거지 부산포 진격! 해안 포대의 포화를 뚫고 100여 척의 적 함선을 격파하라."
+    },
+    {
+      "id": "18_gyeongju_2nd",
+      "chapter": 4,
+      "order": 18,
+      "name": "제2차 경주성 탈환 전투",
+      "date": "1592-09-08",
+      "mode": "siege_assault",
+      "outcome_type": "victory_required",
+      "commander_joseon": "박진 (경상좌병사)",
+      "commander_japan": "일본군 경주성 주둔군",
+      "location": {
+        "name": "경북 경주시 (경주읍성)",
+        "lat": 35.8440,
+        "lon": 129.2140,
+        "radius_km": 3.5
+      },
+      "terrain_features": ["fortress_city", "river_valley"],
+      "unlocks": ["bigyeokjincheonroe_weapon"],
+      "summary": "비격진천뢰 최초 실전 투입! 성벽 너머로 작렬탄을 투사해 경주성을 탈환하라."
+    },
+    {
+      "id": "19_yeonan",
+      "chapter": 4,
+      "order": 19,
+      "name": "연안성 전투",
+      "date": "1592-08-28",
+      "mode": "siege_defense",
+      "outcome_type": "victory_required",
+      "commander_joseon": "이정암 (초토사)",
+      "commander_japan": "구로다 나가마사 (3번대)",
+      "location": {
+        "name": "황해도 연안군 (연안읍성)",
+        "lat": 37.9090,
+        "lon": 126.1620,
+        "radius_km": 3.5
+      },
+      "terrain_features": ["fortress_wall", "moat", "open_plain"],
+      "unlocks": ["fortress_fire_arrows"],
+      "summary": "구로다 나가마사 3천 대군의 포위 공격! 성벽 화공과 끓는 물로 연안성을 사수하라."
+    },
+    {
+      "id": "20_jinju_1st",
+      "chapter": 4,
+      "order": 20,
+      "name": "제1차 진주성 전투 (진주대첩)",
+      "date": "1592-10-05",
+      "mode": "siege_defense",
+      "outcome_type": "victory_required",
+      "commander_joseon": "김시민 (진주목사)",
+      "commander_japan": "호소카와 다다오키 · 우키타 히데이에 부대",
+      "location": {
+        "name": "경남 진주시 (진주성 · 남강)",
+        "lat": 35.1905,
+        "lon": 128.0815,
+        "radius_km": 3.5
+      },
+      "terrain_features": ["river_cliff_fortress", "namgang_river", "north_gate_approach"],
+      "unlocks": ["jinju_artillery_mastery"],
+      "summary": "3천 8백으로 2~3만 대군을 막아낸 6일간의 사투! 임진왜란 육군 최초의 대승을 쟁취하라."
+    },
+    {
+      "id": "21_bukgwan",
+      "chapter": 4,
+      "order": 21,
+      "name": "북관대첩 (길주성·장평·쌍포)",
+      "date": "1592-10-30",
+      "mode": "siege_assault",
+      "outcome_type": "victory_required",
+      "commander_joseon": "정문부 (함경도 의병대장)",
+      "commander_japan": "가토 기요마사 부대 (2번대)",
+      "location": {
+        "name": "함경북도 길주군 일대",
+        "lat": 40.9640,
+        "lon": 129.3270,
+        "radius_km": 5.0
+      },
+      "terrain_features": ["northern_mountains", "snow_terrain", "fortress_outposts"],
+      "unlocks": ["northern_cavalry_elite"],
+      "summary": "함경도 의병의 대반격! 험준한 북관 설원에서 가토 기요마사 부대를 연파하고 함경도를 수복하라."
+    }
+  ]
+}

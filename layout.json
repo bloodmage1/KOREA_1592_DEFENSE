@@ -1,0 +1,385 @@
+{
+  "schema_version": "2.0.0-three-blender",
+  "read_only": true,
+  "window": {
+    "width": 1920,
+    "height": 1080,
+    "device_pixel_ratio": 1.0,
+    "three_viewport": { "x": 0, "y": 0, "width": 1920, "height": 860 },
+    "hud_bar": { "x": 0, "y": 860, "width": 1920, "height": 220 }
+  },
+  "three_scene_config": {
+    "tile_world_size": 1.0,
+    "elevations": {
+      "WATER": -0.4,
+      "OIL_POOL": -0.05,
+      "GROUND": 0.0,
+      "HIGH_GROUND": 2.5,
+      "ROCK": 4.0
+    },
+    "camera": {
+      "type": "OrthographicCamera",
+      "frustum_size": 34.0,
+      "offset": [35.0, 42.0, 35.0],
+      "zoom_min": 0.6,
+      "zoom_max": 1.8,
+      "near": 0.5,
+      "far": 250.0
+    },
+    "lighting": {
+      "ambient_color": "#3A3530",
+      "ambient_intensity": 0.75,
+      "sun_color": "#FFD9A0",
+      "sun_intensity": 1.85,
+      "sun_position": [45.0, 65.0, -30.0],
+      "shadow_map_size": 2048,
+      "fog_unexplored_color": "#090807",
+      "fog_explored_dim_factor": 0.45
+    },
+    "max_draw_calls_budget": 150
+  },
+  "blender_asset_manifest": {
+    "output_dir": "assets/models/",
+    "pivot_rule": "BOTTOM_CENTER_Y_ZERO",
+    "forward_axis": "+Z",
+    "instanced_models": [
+      "walker.glb",
+      "runner.glb",
+      "chubby.glb",
+      "spitter.glb",
+      "wall_wood.glb",
+      "wall_stone.glb",
+      "prop_tree_pine.glb",
+      "prop_rock_cliff.glb"
+    ],
+    "triangle_budgets": {
+      "infected_unit_max": 600,
+      "friendly_unit_max": 900,
+      "wall_1x1_max": 400,
+      "building_standard_max": 2500,
+      "command_center_max": 4500
+    }
+  },
+  "world_config": {
+    "grid_width": 120,
+    "grid_height": 120,
+    "fps": 60,
+    "seconds_per_ingame_hour": 2.0,
+    "hours_per_day": 24,
+    "economy_tick_hours": 8,
+    "high_ground_range_bonus": 2.0,
+    "high_ground_vision_bonus": 2.0,
+    "command_center_spawn": { "x": 60, "z": 60 },
+    "initial_units": [
+      { "unit_id": "ranger", "x": 57, "z": 58 },
+      { "unit_id": "ranger", "x": 64, "z": 58 },
+      { "unit_id": "ranger", "x": 57, "z": 64 },
+      { "unit_id": "ranger", "x": 64, "z": 64 },
+      { "unit_id": "soldier", "x": 60, "z": 56 }
+    ],
+    "starting_resources": {
+      "gold": 400,
+      "wood": 30,
+      "stone": 20,
+      "iron": 10,
+      "oil": 0
+    },
+    "base_storage_caps": {
+      "gold": 2000,
+      "wood": 50,
+      "stone": 50,
+      "iron": 50,
+      "oil": 50
+    }
+  },
+  "terrain_generation": {
+    "seed": 20261221,
+    "safe_zone_radius": 22,
+    "fixed_chokepoints_and_features": [
+      { "type": "WATER", "code": 1, "rect": { "x": 38, "z": 40, "w": 12, "h": 40 } },
+      { "type": "ROCK", "code": 2, "rect": { "x": 76, "z": 36, "w": 8, "h": 18 } },
+      { "type": "ROCK", "code": 2, "rect": { "x": 76, "z": 64, "w": 8, "h": 20 } },
+      { "type": "HIGH_GROUND", "code": 7, "rect": { "x": 67, "z": 50, "w": 7, "h": 6 } },
+      { "type": "RAMP", "code": 8, "rect": { "x": 65, "z": 52, "w": 2, "h": 2 }, "slope_dir": "+X" },
+      { "type": "HIGH_GROUND", "code": 7, "rect": { "x": 67, "z": 62, "w": 7, "h": 6 } },
+      { "type": "RAMP", "code": 8, "rect": { "x": 65, "z": 64, "w": 2, "h": 2 }, "slope_dir": "+X" },
+      { "type": "FOREST", "code": 3, "rect": { "x": 50, "z": 46, "w": 8, "h": 6 } },
+      { "type": "FOREST", "code": 3, "rect": { "x": 62, "z": 70, "w": 7, "h": 6 } },
+      { "type": "STONE_VEIN", "code": 4, "rect": { "x": 52, "z": 67, "w": 3, "h": 3 } },
+      { "type": "IRON_VEIN", "code": 5, "rect": { "x": 63, "z": 46, "w": 3, "h": 3 } },
+      { "type": "OIL_POOL", "code": 6, "rect": { "x": 55, "z": 73, "w": 3, "h": 3 } }
+    ],
+    "outer_scatter_clusters": {
+      "ROCK": { "count": 26, "min_size": 4, "max_size": 9, "min_dist_from_center": 26 },
+      "HIGH_GROUND_WITH_RAMP": { "count": 8, "min_size": 5, "max_size": 8, "min_dist_from_center": 24 },
+      "WATER": { "count": 10, "min_size": 5, "max_size": 10, "min_dist_from_center": 28 },
+      "FOREST": { "count": 30, "min_size": 4, "max_size": 8, "min_dist_from_center": 16 },
+      "STONE_VEIN": { "count": 14, "min_size": 2, "max_size": 3, "min_dist_from_center": 20 },
+      "IRON_VEIN": { "count": 12, "min_size": 2, "max_size": 3, "min_dist_from_center": 24 },
+      "OIL_POOL": { "count": 6, "min_size": 3, "max_size": 3, "min_dist_from_center": 30 }
+    },
+    "wave_spawn_edges": {
+      "NORTH": { "x": 60, "z": 2, "spread_radius": 6 },
+      "EAST": { "x": 117, "z": 60, "spread_radius": 6 },
+      "SOUTH": { "x": 60, "z": 117, "spread_radius": 6 },
+      "WEST": { "x": 2, "z": 60, "spread_radius": 6 }
+    }
+  },
+  "ui_theme": {
+    "background_panel": "#1C1611",
+    "brass_border": "#8C6D3F",
+    "brass_highlight": "#C89D54",
+    "text_primary": "#F3E5AB",
+    "text_positive": "#4ADE80",
+    "text_negative": "#F87171",
+    "energy_decal_color": "#38BDF8",
+    "energy_decal_opacity": 0.22,
+    "valid_placement_hex": "#22C55E",
+    "invalid_placement_hex": "#EF4444"
+  },
+  "ui_layout": {
+    "wave_warning_banner": { "x": 12, "y": 768, "width": 236, "height": 84, "visible_hours_before_wave": 12 },
+    "minimap_panel": { "x": 12, "y": 866, "width": 236, "height": 204 },
+    "clock_and_pause_panel": {
+      "x": 258,
+      "y": 876,
+      "width": 192,
+      "height": 194,
+      "day_label_pos": { "x": 274, "y": 945 },
+      "hour_label_pos": { "x": 396, "y": 945 },
+      "pause_toggle_button": { "x": 319, "y": 962, "width": 70, "height": 70, "hotkey": "Space" }
+    },
+    "selection_info_panel": {
+      "x": 460,
+      "y": 876,
+      "width": 650,
+      "height": 194,
+      "portrait_rect": { "x": 476, "y": 896, "width": 110, "height": 110 },
+      "title_pos": { "x": 602, "y": 904 },
+      "hp_bar_rect": { "x": 602, "y": 928, "width": 220, "height": 18 },
+      "description_rect": { "x": 602, "y": 954, "width": 240, "height": 96 },
+      "stats_badges_rect": { "x": 854, "y": 904, "width": 240, "height": 146 }
+    },
+    "command_grid_panel": {
+      "x": 1120,
+      "y": 876,
+      "width": 412,
+      "height": 194,
+      "columns": 6,
+      "rows": 2,
+      "cell_size": 58,
+      "cell_gap": 8,
+      "category_tabs": [
+        { "id": "tab_colonists", "label": "주거/식량", "hotkey": "Q" },
+        { "id": "tab_resources", "label": "자원/전력", "hotkey": "E" },
+        { "id": "tab_industry", "label": "연구/물류", "hotkey": "R" },
+        { "id": "tab_military", "label": "군사/방벽", "hotkey": "F" },
+        { "id": "tab_tech_modal", "label": "기술트리", "hotkey": "T" }
+      ]
+    },
+    "resource_status_panel": {
+      "x": 1542,
+      "y": 876,
+      "width": 366,
+      "height": 194,
+      "pool_column": { "x": 1554, "items": ["colonists", "workers", "food", "energy"] },
+      "stockpile_column": { "x": 1680, "bar_width": 150, "show_income_delta": true, "items": ["gold", "wood", "stone", "iron", "oil"] }
+    },
+    "tech_tree_modal": {
+      "x": 260,
+      "y": 70,
+      "width": 1400,
+      "height": 720,
+      "nodes": [
+        { "id": "tech_cottage", "col": 0, "row": 0 },
+        { "id": "tech_ballista", "col": 0, "row": 1 },
+        { "id": "tech_assault_rifle", "col": 0, "row": 2 },
+        { "id": "tech_logistics", "col": 0, "row": 3 },
+        { "id": "tech_stone_wall", "col": 1, "row": 0 },
+        { "id": "tech_foundry", "col": 2, "row": 1 },
+        { "id": "tech_stone_house", "col": 3, "row": 0 },
+        { "id": "tech_sniper", "col": 3, "row": 2 },
+        { "id": "tech_oil_platform", "col": 3, "row": 3 },
+        { "id": "tech_flame_tower", "col": 4, "row": 3 },
+        { "id": "tech_pyro_mech", "col": 5, "row": 3 }
+      ]
+    }
+  },
+  "buildings": {
+    "command_center": {
+      "name": "본부", "glb": "command_center.glb", "ruin_glb": null, "category": "core", "buildable": false,
+      "footprint": [4, 4], "hp": 5000, "build_time_sec": 0,
+      "cost": { "gold": 0, "wood": 0, "stone": 0, "iron": 0, "oil": 0 },
+      "net_effects": { "colonists": 0, "workers": 10, "food": 20, "energy": 30, "gold_tick": 200 },
+      "vision_range": 14, "energy_radius": 12, "infectable": false, "spawn_infected_on_fall": 0, "required_tech": null
+    },
+    "tent": {
+      "name": "텐트", "glb": "tent.glb", "ruin_glb": "ruin_2x2.glb", "category": "tab_colonists", "buildable": true,
+      "footprint": [2, 2], "hp": 80, "build_time_sec": 10.0,
+      "cost": { "gold": 30, "wood": 0, "stone": 0, "iron": 0, "oil": 0 },
+      "net_effects": { "colonists": 4, "workers": 2, "food": -4, "energy": -1, "gold_tick": 16 },
+      "vision_range": 6, "energy_radius": 0, "infectable": true, "spawn_infected_on_fall": 4, "upgrades_to": "cottage", "required_tech": null
+    },
+    "cottage": {
+      "name": "목조 주택", "glb": "cottage.glb", "ruin_glb": "ruin_2x2.glb", "category": "tab_colonists", "buildable": true,
+      "footprint": [2, 2], "hp": 180, "build_time_sec": 10.0,
+      "cost": { "gold": 120, "wood": 12, "stone": 0, "iron": 0, "oil": 0 },
+      "net_effects": { "colonists": 8, "workers": 4, "food": -8, "energy": -3, "gold_tick": 36 },
+      "vision_range": 7, "energy_radius": 0, "infectable": true, "spawn_infected_on_fall": 8, "upgrades_from": "tent", "upgrades_to": "stone_house", "required_tech": "tech_cottage"
+    },
+    "stone_house": {
+      "name": "석조 주택", "glb": "stone_house.glb", "ruin_glb": "ruin_2x2.glb", "category": "tab_colonists", "buildable": true,
+      "footprint": [2, 2], "hp": 350, "build_time_sec": 10.0,
+      "cost": { "gold": 300, "wood": 0, "stone": 20, "iron": 0, "oil": 0 },
+      "net_effects": { "colonists": 16, "workers": 8, "food": -16, "energy": -8, "gold_tick": 80 },
+      "vision_range": 8, "energy_radius": 0, "infectable": true, "spawn_infected_on_fall": 14, "upgrades_from": "cottage", "required_tech": "tech_stone_house"
+    },
+    "hunter_cottage": {
+      "name": "식량 채집소", "glb": "hunter_cottage.glb", "ruin_glb": "ruin_2x2.glb", "category": "tab_colonists", "buildable": true,
+      "footprint": [2, 2], "hp": 150, "build_time_sec": 10.0,
+      "cost": { "gold": 60, "wood": 10, "stone": 0, "iron": 0, "oil": 0 },
+      "net_effects": { "colonists": 0, "workers": -1, "food": 16, "energy": -1, "gold_tick": -4 },
+      "adjacency_bonus": { "terrains": [1, 3], "resource": "food", "per_tile": 2, "max_bonus": 8 },
+      "vision_range": 7, "energy_radius": 0, "infectable": true, "spawn_infected_on_fall": 3, "required_tech": null
+    },
+    "sawmill": {
+      "name": "벌목소", "glb": "sawmill.glb", "ruin_glb": "ruin_2x2.glb", "category": "tab_resources", "buildable": true,
+      "footprint": [2, 2], "hp": 200, "build_time_sec": 10.0,
+      "cost": { "gold": 80, "wood": 0, "stone": 0, "iron": 0, "oil": 0 },
+      "net_effects": { "colonists": 0, "workers": -2, "food": 0, "energy": -4, "gold_tick": -6 },
+      "harvest_rule": { "required_adjacent_terrain": [3], "min_tiles": 1, "yield_per_tile": 2, "max_tiles": 8, "output": "wood" },
+      "vision_range": 6, "energy_radius": 0, "infectable": true, "spawn_infected_on_fall": 3, "required_tech": null
+    },
+    "quarry": {
+      "name": "채석/채굴장", "glb": "quarry.glb", "ruin_glb": "ruin_2x2.glb", "category": "tab_resources", "buildable": true,
+      "footprint": [2, 2], "hp": 250, "build_time_sec": 10.0,
+      "cost": { "gold": 120, "wood": 20, "stone": 0, "iron": 0, "oil": 0 },
+      "net_effects": { "colonists": 0, "workers": -4, "food": 0, "energy": -6, "gold_tick": -10 },
+      "harvest_rule": { "required_adjacent_or_under_terrain": [4, 5], "min_tiles": 1, "yield_per_tile": 2, "max_tiles": 8, "terrain_4_output": "stone", "terrain_5_output": "iron" },
+      "vision_range": 6, "energy_radius": 0, "infectable": true, "spawn_infected_on_fall": 3, "required_tech": null
+    },
+    "oil_platform": {
+      "name": "석유 플랫폼", "glb": "oil_platform.glb", "ruin_glb": "ruin_3x3.glb", "category": "tab_resources", "buildable": true,
+      "footprint": [3, 3], "hp": 400, "build_time_sec": 10.0,
+      "cost": { "gold": 600, "wood": 0, "stone": 30, "iron": 20, "oil": 0 },
+      "net_effects": { "colonists": 0, "workers": -8, "food": 0, "energy": -15, "gold_tick": -30 },
+      "harvest_rule": { "center_must_be_terrain": 6, "fixed_tick_yield": 10, "output": "oil" },
+      "vision_range": 7, "energy_radius": 0, "infectable": true, "spawn_infected_on_fall": 3, "required_tech": "tech_oil_platform"
+    },
+    "tesla_tower": {
+      "name": "송전탑", "glb": "tesla_tower.glb", "ruin_glb": null, "category": "tab_resources", "buildable": true,
+      "footprint": [1, 1], "hp": 100, "build_time_sec": 3.0,
+      "cost": { "gold": 50, "wood": 5, "stone": 0, "iron": 0, "oil": 0 },
+      "net_effects": { "colonists": 0, "workers": 0, "food": 0, "energy": -1, "gold_tick": -2 },
+      "vision_range": 8, "energy_radius": 8, "infectable": false, "spawn_infected_on_fall": 0, "required_tech": null
+    },
+    "power_plant": {
+      "name": "증기 발전소", "glb": "power_plant.glb", "ruin_glb": "ruin_3x3.glb", "category": "tab_resources", "buildable": true,
+      "footprint": [3, 3], "hp": 450, "build_time_sec": 10.0,
+      "cost": { "gold": 300, "wood": 20, "stone": 20, "iron": 0, "oil": 0 },
+      "net_effects": { "colonists": 0, "workers": -4, "food": 0, "energy": 60, "gold_tick": -20 },
+      "upkeep_resource_per_tick": { "wood": 5, "fallback_energy_if_starved": 20 },
+      "vision_range": 7, "energy_radius": 0, "infectable": true, "spawn_infected_on_fall": 3, "required_tech": null
+    },
+    "warehouse": {
+      "name": "물류 창고", "glb": "warehouse.glb", "ruin_glb": "ruin_3x3.glb", "category": "tab_industry", "buildable": true,
+      "footprint": [3, 3], "hp": 400, "build_time_sec": 10.0,
+      "cost": { "gold": 250, "wood": 20, "stone": 10, "iron": 0, "oil": 0 },
+      "net_effects": { "colonists": 0, "workers": -2, "food": 0, "energy": -4, "gold_tick": -10 },
+      "storage_bonus": { "gold": 2000, "wood": 100, "stone": 100, "iron": 100, "oil": 100 },
+      "vision_range": 7, "energy_radius": 0, "infectable": true, "spawn_infected_on_fall": 3, "required_tech": "tech_logistics"
+    },
+    "wood_workshop": {
+      "name": "목공 연구소", "glb": "wood_workshop.glb", "ruin_glb": "ruin_3x3.glb", "category": "tab_industry", "buildable": true,
+      "footprint": [3, 3], "hp": 350, "build_time_sec": 10.0,
+      "cost": { "gold": 200, "wood": 30, "stone": 0, "iron": 0, "oil": 0 },
+      "net_effects": { "colonists": 0, "workers": -2, "food": 0, "energy": -10, "gold_tick": -12 },
+      "vision_range": 7, "energy_radius": 0, "infectable": true, "spawn_infected_on_fall": 3, "required_tech": null
+    },
+    "foundry": {
+      "name": "주조 연구소", "glb": "foundry.glb", "ruin_glb": "ruin_3x3.glb", "category": "tab_industry", "buildable": true,
+      "footprint": [3, 3], "hp": 600, "build_time_sec": 10.0,
+      "cost": { "gold": 800, "wood": 0, "stone": 40, "iron": 20, "oil": 0 },
+      "net_effects": { "colonists": 0, "workers": -4, "food": 0, "energy": -30, "gold_tick": -30 },
+      "vision_range": 7, "energy_radius": 0, "infectable": true, "spawn_infected_on_fall": 3, "required_tech": "tech_foundry"
+    },
+    "soldiers_center": {
+      "name": "병영", "glb": "soldiers_center.glb", "ruin_glb": "ruin_3x3.glb", "category": "tab_military", "buildable": true,
+      "footprint": [3, 3], "hp": 800, "build_time_sec": 10.0,
+      "cost": { "gold": 400, "wood": 20, "stone": 20, "iron": 5, "oil": 0 },
+      "net_effects": { "colonists": 0, "workers": -4, "food": 0, "energy": -8, "gold_tick": -14 },
+      "trainable_units": ["ranger", "soldier", "sniper", "pyro_mech"], "max_queue": 5,
+      "vision_range": 8, "energy_radius": 0, "infectable": true, "spawn_infected_on_fall": 3, "required_tech": null
+    },
+    "wall_wood": {
+      "name": "목재 방벽", "glb": "wall_wood.glb", "ruin_glb": null, "category": "tab_military", "buildable": true,
+      "footprint": [1, 1], "hp": 400, "build_time_sec": 3.0,
+      "cost": { "gold": 15, "wood": 2, "stone": 0, "iron": 0, "oil": 0 },
+      "net_effects": { "colonists": 0, "workers": 0, "food": 0, "energy": 0, "gold_tick": 0 },
+      "blocks_movement": true, "allows_friendly_projectiles": true, "instanced": true,
+      "vision_range": 3, "energy_radius": 0, "infectable": false, "spawn_infected_on_fall": 0, "upgrades_to": "wall_stone", "required_tech": null
+    },
+    "wall_stone": {
+      "name": "석재 방벽", "glb": "wall_stone.glb", "ruin_glb": null, "category": "tab_military", "buildable": true,
+      "footprint": [1, 1], "hp": 1200, "build_time_sec": 3.0,
+      "cost": { "gold": 40, "wood": 0, "stone": 3, "iron": 0, "oil": 0 },
+      "net_effects": { "colonists": 0, "workers": 0, "food": 0, "energy": 0, "gold_tick": 0 },
+      "blocks_movement": true, "allows_friendly_projectiles": true, "instanced": true,
+      "vision_range": 4, "energy_radius": 0, "infectable": false, "spawn_infected_on_fall": 0, "upgrades_from": "wall_wood", "required_tech": "tech_stone_wall"
+    },
+    "ballista_tower": {
+      "name": "대형 발리스타", "glb": "ballista_tower.glb", "ruin_glb": null, "category": "tab_military", "buildable": true,
+      "footprint": [2, 2], "hp": 500, "build_time_sec": 10.0,
+      "cost": { "gold": 250, "wood": 25, "stone": 0, "iron": 0, "oil": 0 },
+      "net_effects": { "colonists": 0, "workers": 0, "food": 0, "energy": -4, "gold_tick": -10 },
+      "combat": { "damage": 80, "cooldown_sec": 1.5, "range": 9.0, "aoe_type": "single", "noise_per_shot": 6.0 },
+      "vision_range": 10, "energy_radius": 0, "infectable": false, "spawn_infected_on_fall": 0, "required_tech": "tech_ballista"
+    },
+    "flame_tower": {
+      "name": "화염 방어탑", "glb": "flame_tower.glb", "ruin_glb": null, "category": "tab_military", "buildable": true,
+      "footprint": [2, 2], "hp": 700, "build_time_sec": 10.0,
+      "cost": { "gold": 600, "wood": 0, "stone": 25, "iron": 20, "oil": 5 },
+      "net_effects": { "colonists": 0, "workers": -2, "food": 0, "energy": -10, "gold_tick": -25 },
+      "upkeep_resource_per_tick": { "oil": 2 },
+      "combat": { "damage": 35, "cooldown_sec": 0.5, "range": 5.5, "aoe_type": "cone", "cone_angle_deg": 60, "noise_per_shot": 15.0 },
+      "vision_range": 8, "energy_radius": 0, "infectable": false, "spawn_infected_on_fall": 0, "required_tech": "tech_flame_tower"
+    }
+  },
+  "units": {
+    "friendly": {
+      "ranger": { "name": "정찰 궁수", "glb": "ranger.glb", "hp": 70, "armor": 0, "speed_tiles_per_sec": 3.6, "damage": 14, "cooldown_sec": 0.8, "range": 6.0, "aoe_type": "single", "vision_range": 8.0, "noise_per_shot": 1.0, "radius": 0.25, "train_time_sec": 8.0, "cost": { "gold": 120, "wood": 2, "iron": 0, "oil": 0, "workers": 1 }, "tick_upkeep": { "gold": 2, "oil": 0 }, "required_tech": null },
+      "soldier": { "name": "돌격 소총수", "glb": "soldier.glb", "hp": 140, "armor": 3, "speed_tiles_per_sec": 2.6, "damage": 24, "cooldown_sec": 0.6, "range": 5.0, "aoe_type": "single", "vision_range": 7.0, "noise_per_shot": 8.0, "radius": 0.28, "train_time_sec": 12.0, "cost": { "gold": 240, "wood": 0, "iron": 2, "oil": 0, "workers": 1 }, "tick_upkeep": { "gold": 5, "oil": 0 }, "required_tech": "tech_assault_rifle" },
+      "sniper": { "name": "중형 저격수", "glb": "sniper.glb", "hp": 110, "armor": 1, "speed_tiles_per_sec": 1.8, "damage": 130, "cooldown_sec": 2.2, "range": 10.0, "aoe_type": "single", "vision_range": 11.0, "noise_per_shot": 20.0, "radius": 0.30, "train_time_sec": 18.0, "cost": { "gold": 360, "wood": 2, "iron": 4, "oil": 0, "workers": 1 }, "tick_upkeep": { "gold": 10, "oil": 0 }, "required_tech": "tech_sniper" },
+      "pyro_mech": { "name": "화염 기갑병", "glb": "pyro_mech.glb", "hp": 450, "armor": 8, "speed_tiles_per_sec": 1.6, "damage": 28, "cooldown_sec": 0.4, "range": 4.5, "aoe_type": "cone", "cone_angle_deg": 50, "vision_range": 7.0, "noise_per_shot": 18.0, "radius": 0.48, "train_time_sec": 25.0, "cost": { "gold": 900, "wood": 0, "iron": 15, "oil": 10, "workers": 1 }, "tick_upkeep": { "gold": 25, "oil": 2 }, "required_tech": "tech_pyro_mech" }
+    },
+    "infected": {
+      "walker": { "name": "저속 감염자", "glb": "walker.glb", "instanced": true, "hp": 50, "armor": 0, "speed_tiles_per_sec": 1.1, "damage": 10, "cooldown_sec": 1.2, "range": 1.1, "aoe_radius": 0.0, "radius": 0.28, "aggro_range": 7.0, "noise_listen_radius": 18.0 },
+      "runner": { "name": "고속 감염자", "glb": "runner.glb", "instanced": true, "hp": 75, "armor": 0, "speed_tiles_per_sec": 3.1, "damage": 15, "cooldown_sec": 0.9, "range": 1.1, "aoe_radius": 0.0, "radius": 0.26, "aggro_range": 8.0, "noise_listen_radius": 20.0 },
+      "chubby": { "name": "중갑 감염자", "glb": "chubby.glb", "instanced": true, "hp": 450, "armor": 5, "speed_tiles_per_sec": 0.9, "damage": 45, "cooldown_sec": 1.6, "range": 1.2, "aoe_radius": 0.0, "radius": 0.45, "aggro_range": 7.0, "noise_listen_radius": 18.0 },
+      "spitter": { "name": "산성 원거리 감염자", "glb": "spitter.glb", "instanced": true, "hp": 120, "armor": 0, "speed_tiles_per_sec": 1.9, "damage": 22, "cooldown_sec": 2.0, "range": 5.5, "aoe_radius": 1.5, "radius": 0.30, "aggro_range": 8.0, "noise_listen_radius": 18.0 }
+    }
+  },
+  "tech_tree": [
+    { "id": "tech_cottage", "name": "목조 건축학", "building": "wood_workshop", "cost_gold": 300, "research_time_sec": 20.0, "prerequisites": [], "unlocks": ["cottage"] },
+    { "id": "tech_ballista", "name": "대형 장력 병기", "building": "wood_workshop", "cost_gold": 400, "research_time_sec": 25.0, "prerequisites": [], "unlocks": ["ballista_tower"] },
+    { "id": "tech_logistics", "name": "물류 규격화", "building": "wood_workshop", "cost_gold": 350, "research_time_sec": 20.0, "prerequisites": [], "unlocks": ["warehouse"] },
+    { "id": "tech_assault_rifle", "name": "자동화 소총", "building": "wood_workshop", "cost_gold": 400, "research_time_sec": 25.0, "prerequisites": [], "unlocks": ["soldier"] },
+    { "id": "tech_stone_wall", "name": "석재 성벽 공학", "building": "wood_workshop", "cost_gold": 450, "research_time_sec": 25.0, "prerequisites": ["tech_cottage"], "unlocks": ["wall_stone"] },
+    { "id": "tech_foundry", "name": "고온 주조 공학", "building": "wood_workshop", "cost_gold": 700, "research_time_sec": 35.0, "prerequisites": ["tech_stone_wall"], "unlocks": ["foundry"] },
+    { "id": "tech_sniper", "name": "정밀 광학 조준기", "building": "foundry", "cost_gold": 800, "research_time_sec": 35.0, "prerequisites": ["tech_foundry", "tech_assault_rifle"], "unlocks": ["sniper"] },
+    { "id": "tech_oil_platform", "name": "심층 시추 공학", "building": "foundry", "cost_gold": 1200, "research_time_sec": 40.0, "prerequisites": ["tech_foundry"], "unlocks": ["oil_platform"] },
+    { "id": "tech_flame_tower", "name": "고압 화염 방어망", "building": "foundry", "cost_gold": 1000, "research_time_sec": 35.0, "prerequisites": ["tech_oil_platform"], "unlocks": ["flame_tower"] },
+    { "id": "tech_pyro_mech", "name": "중장갑 화염 기갑", "building": "foundry", "cost_gold": 1500, "research_time_sec": 45.0, "prerequisites": ["tech_flame_tower"], "unlocks": ["pyro_mech"] },
+    { "id": "tech_stone_house", "name": "고밀도 석조 주거", "building": "foundry", "cost_gold": 1000, "research_time_sec": 35.0, "prerequisites": ["tech_foundry", "tech_cottage"], "unlocks": ["stone_house"] }
+  ],
+  "ambient_spawns": [
+    { "ring_min_dist": 23, "ring_max_dist": 50, "counts": { "walker": 180, "runner": 40, "spitter": 0, "chubby": 0 } },
+    { "ring_min_dist": 51, "ring_max_dist": 85, "counts": { "walker": 250, "runner": 160, "spitter": 30, "chubby": 20 } }
+  ],
+  "waves": [
+    { "wave_index": 1, "warning_day": 3, "warning_hour": 12, "spawn_day": 4, "spawn_hour": 0, "edges": ["NORTH"], "composition_per_edge": { "walker": 45, "runner": 10, "spitter": 0, "chubby": 0 } },
+    { "wave_index": 2, "warning_day": 7, "warning_hour": 0, "spawn_day": 7, "spawn_hour": 12, "edges": ["EAST"], "composition_per_edge": { "walker": 90, "runner": 45, "spitter": 5, "chubby": 0 } },
+    { "wave_index": 3, "warning_day": 11, "warning_hour": 0, "spawn_day": 11, "spawn_hour": 12, "edges": ["SOUTH"], "composition_per_edge": { "walker": 150, "runner": 100, "spitter": 15, "chubby": 8 } },
+    { "wave_index": 4, "is_final_wave": true, "warning_day": 14, "warning_hour": 0, "spawn_day": 14, "spawn_hour": 12, "edges": ["NORTH", "EAST", "SOUTH", "WEST"], "composition_per_edge": { "walker": 120, "runner": 90, "spitter": 15, "chubby": 10 } }
+  ]
+}

@@ -1,0 +1,21 @@
+# Environment & Secrets
+.env
+.env.*
+
+# Node dependencies (restored via `npm install`)
+node_modules/
+
+# Heavy verification captures & AI concept sheets
+artifacts/
+refs/
+
+# Legacy / backup steampunk assets & Python caches
+assets/models_steampunk_backup/
+assets/models_3d/
+assets/models_meshy_raw/
+scripts/blender/builders/
+godot/.godot/
+__pycache__/
+*.pyc
+*.mp4
+*.webm

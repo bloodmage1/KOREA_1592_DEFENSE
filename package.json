@@ -1,0 +1,25 @@
+{
+  "name": "korea_defense",
+  "version": "1.0.0",
+  "description": "",
+  "main": "electron/main.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "start": "node electron/launcher.js",
+    "audit-glb": "node tests/audit_glb.js",
+    "capture": "node electron/launcher.js --capture-scenes --seed=20261221 --out=artifacts/round_1",
+    "verify": "node electron/launcher.js --headless-verify --seed=20261221 --out=artifacts/round_1/verification_report.json"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2"
+  }
+}

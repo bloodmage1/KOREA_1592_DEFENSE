@@ -1,0 +1,2066 @@
+/* ============================================================================
+ * src/ui/styles.css
+ * Joseon Dynasty Royal Lacquerware (흑칠/주칠 나전칠기), Hammered Brass (두석장 경첩·귀잡이),
+ * Hanji Scroll, Korean Lattice (전통 창살) & Dancheong (단청) 5-Zone Tactical Console
+ * Target Viewport: 1920x1080 fixed desktop frame (DPR 1.0)
+ * 3D World Viewport: y = 0..860 | Bottom HUD Dashboard: y = 860..1080
+ * ============================================================================ */
+
+:root {
+  --hud-bg-panel: #1C1611;
+  --hud-bg-deep: #0E0B08;
+  --hud-bg-recessed: #121510;
+  --hud-brass-border: #8C6D3F;
+  --hud-brass-highlight: #C89D54;
+  --hud-brass-bright: #EAC784;
+  --hud-brass-dark: #4E3B20;
+  --hud-dancheong-jade: #2D6A5B;
+  --hud-dancheong-crimson: #8E2424;
+  --hud-text-primary: #F3E5AB;
+  --hud-text-muted: #C5B186;
+  --hud-text-dim: #847457;
+  --hud-text-positive: #4ADE80;
+  --hud-text-negative: #F87171;
+  --hud-energy-color: #38BDF8;
+  --hud-valid-color: #22C55E;
+  --hud-invalid-color: #EF4444;
+  --hud-font-stack: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif;
+  --hud-font-display: 'Malgun Gothic', 'Noto Serif KR', 'Batang', 'Apple SD Gothic Neo', serif;
+}
+
+/* ----------------------------------------------------------------------------
+ * CRITICAL: Root overlay NEVER intercepts 3D viewport mouse events!
+ * ---------------------------------------------------------------------------- */
+#hud-root,
+.hud-root {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  pointer-events: none !important;
+  z-index: 100;
+  font-family: var(--hud-font-stack);
+  color: var(--hud-text-primary);
+  user-select: none;
+  -webkit-user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+#hud-root *,
+.hud-root * {
+  box-sizing: border-box;
+}
+
+/* ONLY interactive panels and active modals receive pointer events */
+.hud-bar-backdrop,
+.hud-panel,
+.wave-warning-banner.visible,
+.tech-modal.open,
+.game-over-overlay.visible {
+  pointer-events: auto;
+}
+
+/* Hidden overlays, tooltips, and toast notifications NEVER block mouse input */
+.wave-warning-banner,
+.tech-modal,
+.game-over-overlay,
+.hud-tooltip,
+.hud-toast-container,
+.hud-toast {
+  pointer-events: none;
+}
+
+/* ----------------------------------------------------------------------------
+ * Bottom HUD Bar Backdrop (0, 860, 1920x220)
+ * Royal Black-Brown Lacquer (흑칠) + Korean Changsal Lattice + Dancheong Frieze
+ * ---------------------------------------------------------------------------- */
+.hud-bar-backdrop {
+  position: absolute;
+  overflow: hidden;
+  z-index: 110;
+  background-color: #140F0B;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(200, 157, 84, 0.15) 0%, transparent 62%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(234, 199, 132, 0.026) 0px,
+      rgba(234, 199, 132, 0.026) 1px,
+      transparent 1px,
+      transparent 18px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(234, 199, 132, 0.026) 0px,
+      rgba(234, 199, 132, 0.026) 1px,
+      transparent 1px,
+      transparent 18px
+    ),
+    linear-gradient(180deg, #241B13 0%, #18120D 16%, #110D09 86%, #0A0705 100%);
+  border-top: 3px solid var(--hud-brass-border);
+  box-shadow:
+    inset 0 1px 0 var(--hud-brass-bright),
+    inset 0 5px 14px rgba(0, 0, 0, 0.78),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.92);
+}
+
+/* Subtle Joseon Dancheong (단청 비색·주칠·금니) top trim line */
+.hud-bar-backdrop::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 1px;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--hud-dancheong-jade) 0px,
+    var(--hud-dancheong-jade) 28px,
+    var(--hud-brass-highlight) 28px,
+    var(--hud-brass-highlight) 32px,
+    var(--hud-dancheong-crimson) 32px,
+    var(--hud-dancheong-crimson) 60px,
+    var(--hud-brass-bright) 60px,
+    var(--hud-brass-bright) 64px
+  );
+  opacity: 0.62;
+  pointer-events: none;
+}
+
+/* Joseon Brass-Bound Lacquer Pillar Dividers between the 5 Zones */
+.hud-zone-pipe {
+  position: absolute;
+  top: 12px;
+  bottom: 10px;
+  width: 4px;
+  background:
+    linear-gradient(180deg, #EAC784 0%, #8C6D3F 10%, #2A1E11 18%, #2A1E11 82%, #8C6D3F 90%, #EAC784 100%);
+  border-left: 1px solid rgba(200, 157, 84, 0.45);
+  border-right: 1px solid rgba(15, 10, 6, 0.85);
+  border-radius: 1px;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+/* ----------------------------------------------------------------------------
+ * Shared Joseon Royal Lacquer Panel Frame (.hud-panel)
+ * Hammered Brass Duseok Corner Brackets (두석 귀잡이·감잡이) — strictly inset 0px drift
+ * ---------------------------------------------------------------------------- */
+.hud-panel {
+  position: absolute;
+  overflow: hidden;
+  z-index: 120;
+  background:
+    linear-gradient(90deg, rgba(45, 106, 91, 0.14) 0%, rgba(142, 36, 36, 0.12) 50%, rgba(45, 106, 91, 0.14) 100%) 0 0 / 100% 3px no-repeat,
+    radial-gradient(circle at 50% 16%, rgba(200, 157, 84, 0.08), transparent 70%),
+    linear-gradient(180deg, #221A13 0%, var(--hud-bg-panel) 30%, #120E0A 100%);
+  border: 2px solid var(--hud-brass-border);
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 1px rgba(234, 199, 132, 0.22),
+    inset 0 4px 14px rgba(0, 0, 0, 0.84),
+    0 2px 6px rgba(0, 0, 0, 0.78);
+}
+
+/* Joseon Duseok Swallowtail/Cloud Corner Brass Brackets (귀잡이) */
+.hud-panel::before,
+.hud-panel::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  height: 10px;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0.88;
+}
+
+.hud-panel::before {
+  top: 2px;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cpath d='M0 0h11L9 2.5H2.5V9L0 10V0z' fill='%23C89D54'/%3E%3Ccircle cx='2.2' cy='2.2' r='0.9' fill='%23FFF6D6'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cpath d='M12 0H1l2 2.5h6.5V9L12 10V0z' fill='%23C89D54'/%3E%3Ccircle cx='9.8' cy='2.2' r='0.9' fill='%23FFF6D6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left top, right top;
+}
+
+.hud-panel::after {
+  bottom: 2px;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cpath d='M0 10h11L9 7.5H2.5V1L0 0v10z' fill='%23C89D54'/%3E%3Ccircle cx='2.2' cy='7.8' r='0.9' fill='%23FFF6D6'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cpath d='M12 10H1l2-2.5h6.5V1L12 0v10z' fill='%23C89D54'/%3E%3Ccircle cx='9.8' cy='7.8' r='0.9' fill='%23FFF6D6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left bottom, right bottom;
+}
+
+/* ----------------------------------------------------------------------------
+ * Zone 0: Joseon Beacon & War-Drum Wave Warning Banner (12, 768, 236x84) — V-07
+ * ---------------------------------------------------------------------------- */
+.wave-warning-banner {
+  position: absolute;
+  overflow: hidden;
+  z-index: 130;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  background:
+    radial-gradient(ellipse at 22% 50%, rgba(220, 38, 38, 0.34), transparent 68%),
+    linear-gradient(180deg, #2A1210 0%, #1B0D0B 52%, #110807 100%);
+  border: 2px solid #C89D54;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 1px rgba(248, 113, 113, 0.38),
+    inset 0 0 18px rgba(185, 28, 28, 0.42),
+    0 4px 12px rgba(0, 0, 0, 0.88);
+  padding: 6px 9px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.wave-warning-banner.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  animation: waveBannerPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes waveBannerPulse {
+  0%, 100% {
+    border-color: #C89D54;
+    box-shadow:
+      inset 0 0 0 1px rgba(248, 113, 113, 0.34),
+      inset 0 0 16px rgba(185, 28, 28, 0.38),
+      0 4px 12px rgba(0, 0, 0, 0.88);
+  }
+  50% {
+    border-color: #EF4444;
+    box-shadow:
+      inset 0 0 0 1px rgba(252, 165, 165, 0.65),
+      inset 0 0 24px rgba(220, 38, 38, 0.58),
+      0 4px 14px rgba(185, 28, 28, 0.48);
+  }
+}
+
+.wave-skull-emblem {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #DC2626 0%, #7F1D1D 72%, #3B0A0A 100%);
+  border: 2px solid #EAC784;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.65), inset 0 1px 3px rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wave-skull-emblem svg {
+  width: 25px;
+  height: 25px;
+  display: block;
+}
+
+.wave-warning-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+.wave-hours-headline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  line-height: 1.1;
+}
+
+.wave-beacon-tag {
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #FEF08A;
+  background: rgba(153, 27, 27, 0.82);
+  border: 1px solid rgba(234, 199, 132, 0.55);
+  border-radius: 2px;
+  padding: 1px 4px;
+  white-space: nowrap;
+}
+
+.wave-countdown-tag {
+  font-size: 10px;
+  font-weight: 800;
+  color: #FECACA;
+  background: rgba(127, 29, 29, 0.78);
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  border-radius: 2px;
+  padding: 1px 5px;
+  white-space: nowrap;
+}
+
+.wave-hours-bold {
+  font-family: var(--hud-font-display);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  color: #FDE047;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 8px rgba(234, 179, 8, 0.4);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wave-approach-line {
+  font-size: 11px;
+  font-weight: 700;
+  color: #F3E5AB;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ----------------------------------------------------------------------------
+ * Zone 1: Minimap Panel (12, 866, 236x204) — V-06 & V-07
+ * ---------------------------------------------------------------------------- */
+.minimap-panel {
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #231B13 0%, #130E0A 100%);
+}
+
+.minimap-inner-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(200, 157, 84, 0.62);
+  border-radius: 2px;
+  background: #090807;
+  overflow: hidden;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.92);
+}
+
+.minimap-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.minimap-compass-tag {
+  position: absolute;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: rgba(243, 229, 171, 0.78);
+  text-shadow: 0 1px 2px #000, 0 0 3px #000;
+  pointer-events: none;
+  line-height: 1;
+}
+.minimap-compass-n { top: 2px; left: 50%; transform: translateX(-50%); }
+.minimap-compass-s { bottom: 2px; left: 50%; transform: translateX(-50%); }
+.minimap-compass-w { left: 3px; top: 50%; transform: translateY(-50%); }
+.minimap-compass-e { right: 3px; top: 50%; transform: translateY(-50%); }
+
+/* ----------------------------------------------------------------------------
+ * Zone 2: Clock & Tactical Pause Panel (258, 876, 192x194)
+ * ---------------------------------------------------------------------------- */
+.clock-pause-panel {
+  background:
+    radial-gradient(circle at 50% 54%, rgba(200, 157, 84, 0.14) 0%, transparent 65%),
+    linear-gradient(180deg, #221A12 0%, #140F0B 100%);
+}
+
+.clock-top-strip {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 8px;
+  height: 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.clock-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.clock-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 9px;
+  background: rgba(18, 46, 36, 0.9);
+  border: 1px solid rgba(74, 222, 128, 0.48);
+  color: #4ADE80;
+  line-height: 1.2;
+}
+
+.clock-status-pill.is-paused {
+  background: rgba(66, 36, 10, 0.94);
+  border-color: #F59E0B;
+  color: #FDE047;
+  animation: pausedPillBlink 1.2s ease-in-out infinite;
+}
+
+@keyframes pausedPillBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.72; }
+}
+
+.clock-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 5px currentColor;
+}
+
+.clock-tick-caption {
+  font-size: 9.5px;
+  color: var(--hud-text-muted);
+  font-weight: 700;
+}
+
+.economy-tick-track {
+  width: 100%;
+  height: 7px;
+  background: #0B0907;
+  border: 1px solid rgba(140, 109, 63, 0.68);
+  border-radius: 3px;
+  overflow: hidden;
+  padding: 1px;
+}
+
+.economy-tick-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #8C6D3F 0%, #EAB308 60%, #FDE047 100%);
+  transition: width 0.12s linear;
+}
+
+.clock-readout-box {
+  position: absolute;
+  width: 56px;
+  height: 42px;
+  background: linear-gradient(180deg, #0E0B08 0%, #19130D 100%);
+  border: 1px solid var(--hud-brass-border);
+  border-radius: 2px;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.88);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 3px;
+}
+
+.clock-readout-caption {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--hud-brass-highlight);
+  line-height: 1.05;
+}
+
+.clock-readout-value {
+  font-family: var(--hud-font-display);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--hud-text-primary);
+  line-height: 1.25;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+}
+
+/* Joseon Royal Command Brass Medallion (군령 동경 패) at exact (319, 962, 70x70) */
+.pause-gear-btn {
+  position: absolute;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+  border: 3px solid var(--hud-brass-highlight);
+  background:
+    radial-gradient(circle at 36% 30%, #73542C 0%, #3E2B14 55%, #1D1309 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 232, 178, 0.45),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.88),
+    0 0 0 2px #291D0F,
+    0 4px 10px rgba(0, 0, 0, 0.88);
+  color: var(--hud-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pause-gear-btn:hover {
+  border-color: var(--hud-brass-bright);
+  transform: scale(1.03);
+}
+
+.pause-gear-btn:active {
+  transform: scale(0.97);
+}
+
+.pause-gear-btn.is-paused {
+  border-color: #FBBF24;
+  background:
+    radial-gradient(circle at 35% 30%, #99291B 0%, #5B170F 58%, #280906 100%);
+  box-shadow:
+    inset 0 2px 5px rgba(254, 240, 138, 0.55),
+    0 0 14px rgba(245, 158, 11, 0.55),
+    0 3px 8px rgba(0, 0, 0, 0.88);
+}
+
+.pause-gear-btn svg {
+  width: 34px;
+  height: 34px;
+  display: block;
+}
+
+.clock-bottom-hint {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 7px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--hud-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.clock-hotkey-chip {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 2px;
+  background: rgba(200, 157, 84, 0.2);
+  border: 1px solid rgba(200, 157, 84, 0.6);
+  color: var(--hud-brass-bright);
+  font-size: 9.5px;
+  font-weight: 800;
+  margin-right: 3px;
+}
+
+/* ----------------------------------------------------------------------------
+ * Zone 3: Selection Info Panel (460, 876, 650x194)
+ * ---------------------------------------------------------------------------- */
+.selection-info-panel {
+  background:
+    radial-gradient(ellipse at 18% 50%, rgba(45, 106, 91, 0.1), transparent 55%),
+    linear-gradient(180deg, #211912 0%, #15110D 52%, #0F0C09 100%);
+}
+
+.selection-portrait-box {
+  position: absolute;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(200, 157, 84, 0.18) 0%, rgba(18, 15, 11, 0.96) 74%),
+    #0E0B08;
+  border: 2px solid var(--hud-brass-highlight);
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 1px rgba(234, 199, 132, 0.25),
+    inset 0 0 14px rgba(0, 0, 0, 0.9),
+    0 2px 6px rgba(0, 0, 0, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.selection-portrait-box svg {
+  width: 74px;
+  height: 74px;
+  display: block;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.85));
+}
+
+.selection-portrait-tag {
+  position: absolute;
+  left: 16px;
+  width: 110px;
+  top: 136px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--hud-brass-bright);
+  background: rgba(16, 12, 9, 0.9);
+  border: 1px solid rgba(140, 109, 63, 0.68);
+  border-radius: 2px;
+  padding: 2px 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.selection-portrait-count {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  background: rgba(14, 11, 8, 0.94);
+  border: 1px solid var(--hud-brass-bright);
+  color: #FDE047;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 2px;
+}
+
+.selection-title-row {
+  position: absolute;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.selection-title-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--hud-font-display);
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--hud-text-primary);
+  letter-spacing: 0.2px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.selection-state-badge {
+  flex: 0 0 auto;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 2px;
+  white-space: nowrap;
+  border: 1px solid rgba(74, 222, 128, 0.48);
+  background: rgba(18, 48, 34, 0.85);
+  color: #4ADE80;
+}
+
+.selection-state-badge.badge-warn {
+  border-color: rgba(251, 191, 36, 0.58);
+  background: rgba(68, 42, 10, 0.88);
+  color: #FDE047;
+}
+
+.selection-state-badge.badge-danger {
+  border-color: rgba(248, 113, 113, 0.62);
+  background: rgba(88, 18, 18, 0.9);
+  color: #FCA5A5;
+}
+
+.selection-state-badge.badge-info {
+  border-color: rgba(56, 189, 248, 0.58);
+  background: rgba(14, 46, 70, 0.88);
+  color: #7DD3FC;
+}
+
+.selection-hp-bar {
+  position: absolute;
+  background: #0A0908;
+  border: 1px solid var(--hud-brass-border);
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.92);
+}
+
+.selection-hp-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #15803D 0%, #16A34A 65%, #4ADE80 100%);
+  transition: width 0.12s ease;
+}
+
+.selection-hp-fill.hp-mid {
+  background: linear-gradient(90deg, #CA8A04 0%, #EAB308 70%, #FACC15 100%);
+}
+
+.selection-hp-fill.hp-low {
+  background: linear-gradient(90deg, #991B1B 0%, #DC2626 70%, #F87171 100%);
+}
+
+.selection-hp-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #FFFBEB;
+  text-shadow: 0 1px 2px #000, 0 0 4px #000;
+  pointer-events: none;
+}
+
+.selection-desc-area {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3px;
+  overflow: hidden;
+}
+
+.selection-desc-text {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--hud-text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.selection-desc-text.clamp-1 {
+  -webkit-line-clamp: 1;
+}
+
+.selection-desc-text.clamp-2 {
+  -webkit-line-clamp: 2;
+}
+
+.selection-desc-text.clamp-3 {
+  -webkit-line-clamp: 3;
+}
+
+/* Training queue inside selection_info_panel */
+.selection-queue-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 25px;
+  flex: 0 0 25px;
+}
+
+.selection-queue-slot {
+  position: relative;
+  width: 25px;
+  height: 25px;
+  border-radius: 2px;
+  border: 1px solid rgba(140, 109, 63, 0.6);
+  background: rgba(12, 10, 8, 0.88);
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.selection-queue-slot.active-slot {
+  border-color: #38BDF8;
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.35);
+}
+
+.selection-queue-slot svg {
+  width: 18px;
+  height: 18px;
+  z-index: 2;
+}
+
+.selection-queue-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  background: #38BDF8;
+  z-index: 3;
+}
+
+.selection-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  flex: 0 0 24px;
+  overflow: hidden;
+}
+
+.steampunk-action-btn {
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 2px;
+  border: 1px solid var(--hud-brass-highlight);
+  background: linear-gradient(180deg, #3D2D19 0%, #22180D 100%);
+  color: var(--hud-text-primary);
+  font-family: var(--hud-font-stack);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: filter 0.12s ease, border-color 0.12s ease;
+}
+
+.steampunk-action-btn:hover:not(:disabled) {
+  filter: brightness(1.18);
+  border-color: var(--hud-brass-bright);
+}
+
+.steampunk-action-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.steampunk-action-btn.btn-upgrade {
+  max-width: 172px;
+  border-color: #38BDF8;
+  background: linear-gradient(180deg, #163A52 0%, #0D2333 100%);
+  color: #BAE6FD;
+}
+
+.steampunk-action-btn.btn-demolish {
+  flex: 0 0 auto;
+  border-color: #DC2626;
+  background: linear-gradient(180deg, #4F1616 0%, #2A0B0B 100%);
+  color: #FECACA;
+}
+
+/* Multi-unit selection mini portrait grid inside description_rect (240x96) */
+.multi-unit-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(2, 42px);
+  gap: 4px;
+  width: 100%;
+  height: 88px;
+}
+
+.multi-unit-card {
+  position: relative;
+  background: rgba(16, 14, 11, 0.94);
+  border: 1px solid rgba(200, 157, 84, 0.62);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 2px 2px;
+  overflow: hidden;
+}
+
+.multi-unit-card svg {
+  width: 24px;
+  height: 24px;
+}
+
+.multi-unit-mini-hp {
+  width: 100%;
+  height: 4px;
+  background: #080908;
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.multi-unit-mini-hp-fill {
+  height: 100%;
+  background: #4ADE80;
+}
+
+.multi-unit-overflow-badge {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--hud-brass-bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 2x2 Joseon Plaque Stats Badges Grid inside stats_badges_rect (240x146) */
+.selection-stats-grid {
+  position: absolute;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.stat-medallion-card {
+  background:
+    radial-gradient(circle at 22% 50%, rgba(200, 157, 84, 0.13), transparent 70%),
+    linear-gradient(180deg, #1B150F 0%, #100D09 100%);
+  border: 1px solid rgba(140, 109, 63, 0.8);
+  border-radius: 3px;
+  padding: 6px 7px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.84);
+}
+
+.stat-medallion-icon {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #3D2D19 0%, #181109 100%);
+  border: 1.5px solid var(--hud-brass-highlight);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-medallion-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.stat-medallion-meta {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.stat-medallion-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--hud-text-muted);
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stat-medallion-value {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--hud-text-primary);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.val-pos { color: var(--hud-text-positive) !important; }
+.val-neg { color: var(--hud-text-negative) !important; }
+.val-neutral { color: var(--hud-text-primary); }
+
+/* ----------------------------------------------------------------------------
+ * Zone 4: Command Grid Panel (1120, 876, 412x194)
+ * Exact math:
+ *   Width 412 = 2 border + 10 padL + (6*58 + 5*8 = 388) + 10 padR + 2 border
+ *   Height 194 = 2 border + 8 padT + 34 tabs + 10 gap + (2*58 + 8 = 124) + 14 padB + 2 border
+ * ---------------------------------------------------------------------------- */
+.command-grid-panel {
+  padding: 8px 10px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.command-tabs-bar {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  width: 388px;
+  height: 34px;
+  flex: 0 0 34px;
+}
+
+.command-tab-btn {
+  height: 34px;
+  padding: 0 2px;
+  border-radius: 2px;
+  border: 1px solid rgba(140, 109, 63, 0.75);
+  background: linear-gradient(180deg, #271E15 0%, #140F0A 100%);
+  color: var(--hud-text-muted);
+  font-family: var(--hud-font-stack);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.command-tab-btn:hover {
+  border-color: var(--hud-brass-highlight);
+  color: var(--hud-text-primary);
+}
+
+.command-tab-btn.active {
+  border-color: var(--hud-brass-bright);
+  background:
+    linear-gradient(90deg, rgba(142, 36, 36, 0.35), rgba(45, 106, 91, 0.35)) 0 0 / 100% 2px no-repeat,
+    linear-gradient(180deg, #543D20 0%, #2B1E0F 100%);
+  color: #FFF6D6;
+  box-shadow: inset 0 1px 0 rgba(255, 236, 179, 0.42), 0 0 8px rgba(200, 157, 84, 0.32);
+}
+
+.command-tab-btn.tab-tech-open {
+  border-color: #38BDF8;
+  background: linear-gradient(180deg, #163E59 0%, #0D2436 100%);
+  color: #E0F2FE;
+}
+
+.tab-label-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+.tab-hotkey-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 13px;
+  height: 13px;
+  padding: 0 2px;
+  border-radius: 2px;
+  background: rgba(12, 9, 6, 0.82);
+  border: 1px solid rgba(200, 157, 84, 0.6);
+  color: var(--hud-brass-bright);
+  font-size: 8.5px;
+  font-weight: 800;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.command-cells-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 58px);
+  grid-template-rows: repeat(2, 58px);
+  gap: 8px;
+  width: 388px;
+  height: 124px;
+  flex: 0 0 124px;
+}
+
+.command-cell {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border-radius: 3px;
+  border: 1.5px solid rgba(140, 109, 63, 0.78);
+  background:
+    radial-gradient(circle at 50% 38%, rgba(200, 157, 84, 0.15), transparent 72%),
+    linear-gradient(180deg, #221B14 0%, #120E0A 100%);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.86);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  outline: none;
+  transition: border-color 0.12s ease, transform 0.08s ease, box-shadow 0.12s ease;
+}
+
+.command-cell.cell-empty {
+  border-color: rgba(140, 109, 63, 0.24);
+  background: rgba(12, 10, 8, 0.52);
+  cursor: default;
+}
+
+.command-cell.cell-item:hover {
+  border-color: var(--hud-brass-bright);
+  box-shadow: inset 0 0 8px rgba(234, 199, 132, 0.26), 0 0 8px rgba(200, 157, 84, 0.36);
+}
+
+.command-cell.cell-item:active {
+  transform: scale(0.96);
+}
+
+.command-cell.cell-selected {
+  border-color: #4ADE80;
+  box-shadow:
+    inset 0 0 10px rgba(34, 197, 94, 0.4),
+    0 0 10px rgba(34, 197, 94, 0.55);
+}
+
+.command-cell.cell-unit {
+  background:
+    radial-gradient(circle at 50% 38%, rgba(56, 189, 248, 0.17), transparent 72%),
+    linear-gradient(180deg, #172430 0%, #0E151D 100%);
+  border-color: rgba(56, 189, 248, 0.6);
+}
+
+.command-cell.cell-unaffordable .cell-cost-tag {
+  color: #FCA5A5;
+  border-color: rgba(248, 113, 113, 0.55);
+  background: rgba(69, 15, 15, 0.92);
+}
+
+.command-cell.cell-locked {
+  border-color: rgba(95, 88, 78, 0.55);
+  background: linear-gradient(180deg, #181614 0%, #0F0E0D 100%);
+}
+
+.command-cell.cell-locked .cell-svg-wrap {
+  opacity: 0.36;
+  filter: grayscale(0.85);
+}
+
+.cell-hotkey-badge {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  min-width: 13px;
+  height: 13px;
+  padding: 0 2.5px;
+  border-radius: 2px;
+  background: rgba(16, 12, 8, 0.9);
+  border: 1px solid rgba(200, 157, 84, 0.62);
+  color: var(--hud-brass-bright);
+  font-size: 8.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cell-hotkey-badge.is-unit-hotkey {
+  background: rgba(12, 42, 64, 0.92);
+  border-color: rgba(56, 189, 248, 0.68);
+  color: #BAE6FD;
+}
+
+.cell-svg-wrap {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.cell-svg-wrap svg {
+  width: 33px;
+  height: 33px;
+  display: block;
+}
+
+.cell-cost-tag {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  height: 14px;
+  border-radius: 2px;
+  background: rgba(12, 9, 6, 0.92);
+  border: 1px solid rgba(140, 109, 63, 0.48);
+  color: #FDE68A;
+  font-size: 9px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.cell-lock-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  background: rgba(15, 14, 13, 0.92);
+  border: 1px solid rgba(248, 113, 113, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cell-lock-badge svg {
+  width: 10px;
+  height: 10px;
+}
+
+/* ----------------------------------------------------------------------------
+ * Zone 5: Resource Status Panel (1542, 876, 366x194)
+ * Left pool_column (x: 1554): 백성, 장정, 군량, 보급력
+ * Right stockpile_column (x: 1680): 군자금, 목재, 석재, 철, 화약 + 150px bar + +8h delta
+ * ---------------------------------------------------------------------------- */
+.resource-status-panel {
+  background:
+    linear-gradient(90deg, rgba(14, 12, 9, 0.68) 0%, rgba(14, 12, 9, 0.68) 36%, transparent 36%),
+    linear-gradient(180deg, #211912 0%, #120E0A 100%);
+}
+
+.resource-col-divider {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(200, 157, 84, 0.58), transparent);
+  pointer-events: none;
+}
+
+.resource-pool-col {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.pool-item-row {
+  height: 38px;
+  padding: 0 6px;
+  border-radius: 2px;
+  background: rgba(12, 10, 8, 0.76);
+  border: 1px solid rgba(140, 109, 63, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.pool-item-left {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.pool-item-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pool-item-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.pool-item-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--hud-text-muted);
+  white-space: nowrap;
+}
+
+.pool-item-val {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--hud-text-primary);
+  white-space: nowrap;
+}
+
+.resource-stockpile-col {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.stockpile-item-row {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.stockpile-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stockpile-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.stockpile-bar-track {
+  position: relative;
+  height: 20px;
+  flex: 0 0 150px;
+  background: #0B0907;
+  border: 1px solid rgba(140, 109, 63, 0.75);
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.92);
+}
+
+.stockpile-bar-fill {
+  height: 100%;
+  width: 0%;
+  transition: width 0.14s ease;
+}
+
+.fill-gold { background: linear-gradient(90deg, #854D0E 0%, #CA8A04 65%, #EAB308 100%); }
+.fill-wood { background: linear-gradient(90deg, #7C2D12 0%, #B45309 70%, #D97706 100%); }
+.fill-stone { background: linear-gradient(90deg, #475569 0%, #64748B 70%, #94A3B8 100%); }
+.fill-iron { background: linear-gradient(90deg, #1E3A8A 0%, #2563EB 70%, #60A5FA 100%); }
+.fill-oil { background: linear-gradient(90deg, #7F1D1D 0%, #C2410C 70%, #F97316 100%); }
+
+.stockpile-bar-text {
+  position: absolute;
+  inset: 0;
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #FFFBEB;
+  text-shadow: 0 1px 2px #000, 0 0 4px #000;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.stockpile-bar-cap {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: rgba(243, 229, 171, 0.8);
+}
+
+.stockpile-delta {
+  width: 42px;
+  flex: 0 0 42px;
+  text-align: right;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+/* ----------------------------------------------------------------------------
+ * Upward-Popping Joseon Tactical Ledger Tooltip (z-index: 950) — V-08
+ * ---------------------------------------------------------------------------- */
+.hud-tooltip {
+  position: fixed;
+  z-index: 950;
+  width: 312px;
+  max-width: 326px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  border: 2px solid var(--hud-brass-highlight);
+  background:
+    linear-gradient(90deg, var(--hud-dancheong-jade) 0%, var(--hud-brass-bright) 50%, var(--hud-dancheong-crimson) 100%) 0 0 / 100% 3px no-repeat,
+    radial-gradient(ellipse at 50% 0%, rgba(200, 157, 84, 0.12), transparent 65%),
+    linear-gradient(180deg, #221A13 0%, #15100C 52%, #0E0B08 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(234, 199, 132, 0.25),
+    0 8px 24px rgba(0, 0, 0, 0.94);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.1s ease;
+  pointer-events: none !important;
+}
+
+.hud-tooltip.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.tt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(200, 157, 84, 0.42);
+}
+
+.tt-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.tt-icon {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tt-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.tt-title {
+  font-family: var(--hud-font-display);
+  font-size: 14px;
+  font-weight: 800;
+  color: #FFF6D6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tt-meta-tags {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.tt-chip {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: rgba(200, 157, 84, 0.18);
+  border: 1px solid rgba(200, 157, 84, 0.48);
+  color: var(--hud-brass-bright);
+  white-space: nowrap;
+}
+
+.tt-section {
+  margin-bottom: 6px;
+}
+
+.tt-section:last-child {
+  margin-bottom: 0;
+}
+
+.tt-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--hud-brass-highlight);
+  margin-bottom: 3px;
+  letter-spacing: 0.3px;
+}
+
+.tt-badge-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tt-cost-pill,
+.tt-effect-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(14, 11, 8, 0.9);
+  border: 1px solid rgba(140, 109, 63, 0.5);
+  color: var(--hud-text-primary);
+}
+
+.tt-cost-pill.cost-unaffordable {
+  color: #F87171;
+  border-color: rgba(248, 113, 113, 0.72);
+  background: rgba(72, 14, 14, 0.9);
+}
+
+.tt-cost-pill.cost-affordable {
+  color: #86EFAC;
+  border-color: rgba(74, 222, 128, 0.48);
+}
+
+.tt-desc-line {
+  font-size: 11px;
+  line-height: 1.36;
+  color: var(--hud-text-muted);
+}
+
+.tt-req-line {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px dashed rgba(140, 109, 63, 0.42);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tt-req-ok { color: #4ADE80; }
+.tt-req-locked { color: #F87171; }
+
+/* ----------------------------------------------------------------------------
+ * Tech Tree Modal (260, 70, 1400x720, z-index: 850) — V-08
+ * 100% Opaque Joseon Lacquer & Changsal Lattice Frame (zero 3D bleed-through!)
+ * ---------------------------------------------------------------------------- */
+.tech-modal {
+  position: absolute;
+  z-index: 850;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.985);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
+  background-color: #14100C;
+  background-image:
+    radial-gradient(ellipse at 50% 15%, rgba(45, 106, 91, 0.12), transparent 60%),
+    radial-gradient(ellipse at 50% 90%, rgba(200, 157, 84, 0.1), transparent 60%),
+    linear-gradient(rgba(234, 199, 132, 0.038) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(234, 199, 132, 0.038) 1px, transparent 1px),
+    linear-gradient(180deg, #1D1610 0%, #14100C 50%, #0D0A08 100%);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px, 100% 100%;
+  border: 3px solid var(--hud-brass-highlight);
+  border-radius: 5px;
+  box-shadow:
+    inset 0 0 0 2px #3E2D17,
+    inset 0 0 36px rgba(0, 0, 0, 0.94),
+    0 20px 60px rgba(0, 0, 0, 0.96);
+  display: flex;
+  flex-direction: column;
+}
+
+.tech-modal.open {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+.tech-modal-header {
+  height: 64px;
+  flex: 0 0 64px;
+  padding: 0 22px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--hud-dancheong-jade) 0px,
+      var(--hud-dancheong-jade) 36px,
+      var(--hud-brass-highlight) 36px,
+      var(--hud-brass-highlight) 40px,
+      var(--hud-dancheong-crimson) 40px,
+      var(--hud-dancheong-crimson) 76px,
+      var(--hud-brass-bright) 76px,
+      var(--hud-brass-bright) 80px
+    ) 0 0 / 100% 3px no-repeat,
+    linear-gradient(180deg, #2A1F15 0%, #17110B 100%);
+  border-bottom: 2px solid var(--hud-brass-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.tech-modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tech-modal-emblem {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #5C4424 0%, #24190C 100%);
+  border: 2px solid var(--hud-brass-bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tech-modal-emblem svg {
+  width: 24px;
+  height: 24px;
+}
+
+.tech-modal-title {
+  font-family: var(--hud-font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: #FFF6D6;
+  letter-spacing: 0.6px;
+}
+
+.tech-modal-subtitle {
+  font-size: 11.5px;
+  color: var(--hud-text-muted);
+}
+
+.tech-modal-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tech-facility-pill {
+  padding: 4px 10px;
+  border-radius: 3px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border: 1px solid rgba(140, 109, 63, 0.58);
+  background: rgba(14, 12, 9, 0.88);
+  color: var(--hud-text-muted);
+  white-space: nowrap;
+}
+
+.tech-facility-pill.facility-online {
+  border-color: rgba(74, 222, 128, 0.62);
+  background: rgba(16, 48, 28, 0.88);
+  color: #86EFAC;
+}
+
+.tech-gold-readout {
+  padding: 4px 12px;
+  border-radius: 3px;
+  border: 1px solid var(--hud-brass-highlight);
+  background: rgba(28, 20, 10, 0.94);
+  color: #FDE047;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.tech-close-btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 3px;
+  border: 1.5px solid var(--hud-brass-highlight);
+  background: linear-gradient(180deg, #561D1B 0%, #2C0E0D 100%);
+  color: #FEE2E2;
+  font-family: var(--hud-font-stack);
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter 0.12s ease;
+}
+
+.tech-close-btn:hover {
+  filter: brightness(1.2);
+}
+
+/* Graph Stage (1394 x 604 inside 1400 x 720) */
+.tech-graph-stage {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  overflow: hidden;
+}
+
+.tech-connectors-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tech-nodes-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+/* 4-State Joseon Military Manual Node Plaque (184 x 114px) */
+.tech-node {
+  position: absolute;
+  border-radius: 4px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+/* 1) COMPLETED — Jade / Emerald Green */
+.tech-node.state-completed {
+  background: linear-gradient(180deg, #113827 0%, #092117 100%);
+  border: 2px solid #34D399;
+  box-shadow:
+    inset 0 0 12px rgba(16, 185, 129, 0.28),
+    0 3px 10px rgba(0, 0, 0, 0.78);
+  cursor: default;
+}
+
+/* 2) RESEARCHING — Bright Gold / Amber + Progress Bar */
+.tech-node.state-researching {
+  background: linear-gradient(180deg, #3D280A 0%, #231604 100%);
+  border: 2px solid #FBBF24;
+  box-shadow:
+    inset 0 0 14px rgba(245, 158, 11, 0.38),
+    0 0 16px rgba(245, 158, 11, 0.44),
+    0 4px 12px rgba(0, 0, 0, 0.82);
+}
+
+/* 3) AVAILABLE — Royal Cyan (even while another tech is researching!) */
+.tech-node.state-available {
+  background: linear-gradient(180deg, #0E2F49 0%, #081C2E 100%);
+  border: 2px solid #38BDF8;
+  box-shadow:
+    inset 0 0 12px rgba(56, 189, 248, 0.28),
+    0 0 12px rgba(56, 189, 248, 0.3),
+    0 4px 10px rgba(0, 0, 0, 0.82);
+}
+
+.tech-node.state-available:hover {
+  transform: translateY(-2px);
+  border-color: #7DD3FC;
+  box-shadow:
+    inset 0 0 16px rgba(56, 189, 248, 0.4),
+    0 0 18px rgba(56, 189, 248, 0.52),
+    0 6px 14px rgba(0, 0, 0, 0.86);
+}
+
+/* 4) LOCKED — Muted Slate Grey */
+.tech-node.state-locked {
+  background: linear-gradient(180deg, #1E1D1B 0%, #131211 100%);
+  border: 2px solid #52525B;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.84);
+  color: #A1A1AA;
+}
+
+.tech-node.state-locked .tech-node-icon {
+  opacity: 0.46;
+  filter: grayscale(0.82);
+}
+
+.tech-node-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.tech-node-icon {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(234, 199, 132, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tech-node-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.tech-node-titles {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.tech-node-name {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #FFFBEB;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tech-node.state-locked .tech-node-name {
+  color: #D4D4D8;
+}
+
+.tech-node-facility {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(243, 229, 171, 0.78);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tech-node-mid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.tech-node-cost {
+  color: #FDE047;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tech-node-cost.unaffordable {
+  color: #FCA5A5;
+}
+
+.tech-node-unlocks {
+  min-width: 0;
+  font-size: 9.5px;
+  color: #E2E8F0;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 1px 5px;
+  border-radius: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tech-node-footer {
+  position: relative;
+  height: 22px;
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.state-completed .tech-node-footer {
+  background: rgba(6, 78, 59, 0.92);
+  border: 1px solid rgba(52, 211, 153, 0.68);
+  color: #6EE7B7;
+}
+
+.state-researching .tech-node-footer {
+  background: rgba(24, 16, 5, 0.94);
+  border: 1px solid rgba(251, 191, 36, 0.78);
+  color: #FEF08A;
+}
+
+.state-available .tech-node-footer {
+  background: rgba(12, 74, 110, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.78);
+  color: #BAE6FD;
+}
+
+.state-locked .tech-node-footer {
+  background: rgba(24, 24, 27, 0.92);
+  border: 1px solid rgba(113, 113, 122, 0.52);
+  color: #A1A1AA;
+}
+
+.tech-node-progress-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, #B45309 0%, #F59E0B 70%, #FBBF24 100%);
+  opacity: 0.6;
+  z-index: 1;
+}
+
+.tech-node-status-text {
+  position: relative;
+  z-index: 2;
+  white-space: nowrap;
+}
+
+/* Modal Footer Legend (46px) */
+.tech-modal-footer {
+  height: 46px;
+  flex: 0 0 46px;
+  padding: 0 22px;
+  background: linear-gradient(180deg, #17120C 0%, #100C08 100%);
+  border-top: 1px solid rgba(140, 109, 63, 0.68);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11.5px;
+}
+
+.tech-legend-items {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.tech-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tech-footer-summary {
+  color: var(--hud-text-muted);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+.swatch-completed { background: #10B981; border: 1px solid #6EE7B7; }
+.swatch-researching { background: #F59E0B; border: 1px solid #FDE68A; }
+.swatch-available { background: #0EA5E9; border: 1px solid #7DD3FC; }
+.swatch-locked { background: #3F3F46; border: 1px solid #71717A; }
+
+/* ----------------------------------------------------------------------------
+ * Toast Notification (Top-Center, pointer-events: none, auto-fades 2.2s)
+ * ---------------------------------------------------------------------------- */
+.hud-toast-container {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 960;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none !important;
+}
+
+.hud-toast {
+  padding: 8px 18px;
+  border-radius: 3px;
+  border: 2px solid var(--hud-brass-highlight);
+  background:
+    linear-gradient(90deg, var(--hud-dancheong-jade), var(--hud-brass-bright), var(--hud-dancheong-crimson)) 0 0 / 100% 2px no-repeat,
+    linear-gradient(180deg, #251C14 0%, #140F0A 100%);
+  color: #FFF6D6;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.9), inset 0 0 10px rgba(200, 157, 84, 0.22);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none !important;
+  white-space: nowrap;
+}
+
+.hud-toast.toast-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hud-toast.toast-error {
+  border-color: #EF4444;
+  background: linear-gradient(180deg, #3D1212 0%, #1F0808 100%);
+  color: #FECACA;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.92), inset 0 0 12px rgba(239, 68, 68, 0.36);
+}
+
+/* ----------------------------------------------------------------------------
+ * Game Over Overlay (VICTORY / DEFEAT — strictly pointer-events: none when hidden)
+ * ---------------------------------------------------------------------------- */
+.game-over-overlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 860px;
+  z-index: 900;
+  background: radial-gradient(circle at 50% 50%, rgba(12, 10, 8, 0.74), rgba(5, 4, 3, 0.92));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s;
+}
+
+.game-over-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.game-over-plaque {
+  width: 560px;
+  padding: 32px 36px;
+  border-radius: 5px;
+  border: 3px solid var(--hud-brass-bright);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--hud-dancheong-jade) 0px,
+      var(--hud-dancheong-jade) 32px,
+      var(--hud-brass-highlight) 32px,
+      var(--hud-brass-highlight) 36px,
+      var(--hud-dancheong-crimson) 36px,
+      var(--hud-dancheong-crimson) 68px
+    ) 0 0 / 100% 4px no-repeat,
+    linear-gradient(180deg, #251C13 0%, #120D09 100%);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.96), inset 0 0 24px rgba(200, 157, 84, 0.24);
+  text-align: center;
+}
+
+.game-over-plaque.is-defeat {
+  border-color: #EF4444;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.96), inset 0 0 28px rgba(220, 38, 38, 0.38);
+}
+
+.game-over-title {
+  font-family: var(--hud-font-display);
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+  color: #4ADE80;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+}
+
+.game-over-plaque.is-defeat .game-over-title {
+  color: #F87171;
+}
+
+.game-over-desc {
+  font-size: 14px;
+  color: var(--hud-text-primary);
+  margin-bottom: 22px;
+  line-height: 1.55;
+}
